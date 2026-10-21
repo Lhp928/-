@@ -1,0 +1,39 @@
+{
+  "material": "isolated, agent-created synthetic fixtures only",
+  "passed": 16,
+  "count": 16,
+  "checks": {
+    "deletedItemReturns404": true,
+    "otherItemUnchanged": true,
+    "deletedFile0Returns404": true,
+    "deletedFile0BytesPurged": true,
+    "deletedExportReturns404": true,
+    "deletedExportBytesPurged": true,
+    "deletedExtractionsReturn404": true,
+    "otherItemFileUnchanged": true,
+    "databaseitemsRemoved": true,
+    "databaseevidence_filesRemoved": true,
+    "databasetimeline_eventsRemoved": true,
+    "databaseextraction_jobsRemoved": true,
+    "databaseexport_jobsRemoved": true,
+    "sameDeleteKeyReplay200": true,
+    "oldCreateKeyReturns410": true,
+    "oldCreateKeyCannotResurrect": true
+  },
+  "browserObservations": [
+    "Cancel single-ticket deletion kept both synthetic tickets.",
+    "Delete one ticket kept manual item fields, confirmed status and the second ticket after reload.",
+    "Live OCR candidates showed separate product name/model and complete return/price policy conditions.",
+    "Adopt all, confirm and reload retained the distinct product name/model and policies.",
+    "Cancel whole-item deletion kept both items.",
+    "Confirm whole-item deletion returned to /items; reload showed only the untouched control item."
+  ],
+  "verification": {
+    "backendPassed": 965,
+    "frontendPassed": 824,
+    "startupPassed": 8,
+    "lint": "passed",
+    "typeChecks": "application and scripts passed",
+    "productionBuild": "passed"
+  }
+}

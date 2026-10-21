@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "checkCount": 14,
+  "checks": {
+    "requestIdsPresent": true,
+    "apiSqliteAndCandidateSameFullModel": true,
+    "quantityExcluded": true,
+    "titleEllipsisDoesNotBlockModel": true,
+    "apiAndSqliteSamePolicy": true,
+    "confirmedAndRevision": true,
+    "singleItemAndSingleFile": true,
+    "singleSuccessfulCloudJob": true,
+    "sameNineFields": true,
+    "returnAndPriceProtectionPreserved": true,
+    "correctIntegerCents": true,
+    "visibleOrderDate": true,
+    "noWarrantyOrDeadlineInvented": true,
+    "realCallsNotRepeated": true
+  },
+  "fields": {
+    "name": "布迪思地毯客厅新款 2024轻奢高级沙发地垫免洗可擦可定制 繁星【...",
+    "model": "繁星【升级防水】，140*200CM【适合小客厅】",
+    "category": "家居",
+    "merchant": "布迪思地毯官方旗舰店",
+    "priceInCents": 2041,
+    "purchaseDate": "2025-05-30",
+    "quote": "无理由退货政策 7天价保\n免费上门退换\n7天价保 在下单后7天内，商品出现降价可享受价保服务（商品在消费者下单后因参与百...",
+    "duration": "",
+    "deadline": null
+  },
+  "itemRevision": 3,
+  "jobStatus": "succeeded",
+  "providerCalls": {
+    "ocr": 1,
+    "extraction": 1
+  },
+  "scope": "public Chinese carpet order; real browser and cloud providers; isolated SQLite; backend restarted and page reloaded; raw OCR excluded"
+}

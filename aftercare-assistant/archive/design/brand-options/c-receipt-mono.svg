@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">售后有据 · 回执单色标识</title>
+  <defs>
+    <mask id="negative">
+      <rect width="1024" height="1024" rx="230" fill="#fff"/>
+      <path d="M282 389a266 266 0 1 1 25 307" fill="none" stroke="#000" stroke-width="80" stroke-linecap="round"/>
+      <path d="M188 389 367 282c14-8 31 2 31 18v178c0 16-17 26-31 18L188 389Z" fill="#000"/>
+      <rect x="414" y="526" width="224" height="64" rx="32" fill="#000"/>
+      <rect x="414" y="644" width="148" height="64" rx="32" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="currentColor" mask="url(#negative)"/>
+</svg>

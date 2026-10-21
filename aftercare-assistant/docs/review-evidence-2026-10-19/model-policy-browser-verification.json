@@ -1,0 +1,162 @@
+{
+  "status": "passed",
+  "checks": {
+    "apiAndSqliteSameModel": true,
+    "apiAndSqliteSamePolicy": true,
+    "confirmedAndRevision": true,
+    "singleItemAndSingleFile": true,
+    "singleSuccessfulCloudJob": true,
+    "sameNineFields": true,
+    "originalCloudModel": true,
+    "returnAndItsConditions": true,
+    "priceProtectionAndItsConditions": true,
+    "noWarrantyOrDeadlineInvented": true,
+    "correctIntegerCents": true,
+    "realCallsNotRepeated": true
+  },
+  "item": {
+    "name": "星辰手机",
+    "model": "X1 Pro 256GB 黑色（人工核对）",
+    "category": "数码",
+    "merchant": "星辰数码旗舰店",
+    "priceInCents": 129900,
+    "purchaseDate": "2026-10-01",
+    "quote": "商家承诺：支持7天无理由退货\n承诺条件：退货需商品完好且配件齐全\n商家承诺：30天价保\n承诺条件：价保仅限同一店铺同款同规格",
+    "duration": "",
+    "deadline": null,
+    "id": "e19b6f836cc340f0b0c1718b1b944622",
+    "status": "confirmed",
+    "source": "manual",
+    "missing": "",
+    "icon": "package",
+    "art": "generic",
+    "files": [
+      {
+        "id": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+        "name": "合成中文订单.png",
+        "kind": "screenshot",
+        "mimeType": "image/png",
+        "sizeBytes": 68996,
+        "sha256": "1955b4867470761a5201a0b35e4929d802349fa9ed7b842b63d7642980d5f46b",
+        "uploadedAt": "2026-10-19T11:21:53Z"
+      }
+    ],
+    "events": [
+      {
+        "id": "e54facd8d711403cac3d693f7c186395",
+        "date": "2026-10-19",
+        "title": "上传凭证",
+        "note": "合成中文订单.png"
+      },
+      {
+        "id": "66077c1bb9d94ad3ab14d91cc178e4f1",
+        "date": "2026-10-19",
+        "title": "用户核对信息",
+        "note": ""
+      }
+    ],
+    "revision": 3,
+    "createdAt": "2026-10-19T11:21:53Z",
+    "updatedAt": "2026-10-19T11:22:46Z"
+  },
+  "jobId": "92c9414d67c84d9a9fd1a86ae7791638",
+  "candidateResult": {
+    "fields": {
+      "name": {
+        "value": "星辰手机",
+        "evidence": [
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "商品名称：星辰手机"
+          }
+        ]
+      },
+      "model": {
+        "value": "X1 Pro 256GB 黑色",
+        "evidence": [
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "型号/规格：X1 Pro 256GB 黑色"
+          },
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "规格：X1 Pro 256GB 黑色"
+          }
+        ]
+      },
+      "category": {
+        "value": "数码",
+        "evidence": [
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "商品名称：星辰手机"
+          }
+        ]
+      },
+      "merchant": {
+        "value": "星辰数码旗舰店",
+        "evidence": [
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "商家：星辰数码旗舰店"
+          }
+        ]
+      },
+      "priceInCents": {
+        "value": 129900,
+        "evidence": [
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "实付金额：¥1299.00"
+          }
+        ]
+      },
+      "purchaseDate": {
+        "value": "2026-10-01",
+        "evidence": [
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "下单日期：2026-10-01"
+          }
+        ]
+      },
+      "quote": {
+        "value": "商家承诺：支持7天无理由退货\n承诺条件：退货需商品完好且配件齐全\n商家承诺：30天价保\n承诺条件：价保仅限同一店铺同款同规格",
+        "evidence": [
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "商家承诺：支持7天无理由退货"
+          },
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "承诺条件：退货需商品完好且配件齐全"
+          },
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "商家承诺：30天价保"
+          },
+          {
+            "fileId": "e9d24243397d42c9b5b13dd2ac0aa5d6",
+            "quote": "承诺条件：价保仅限同一店铺同款同规格"
+          }
+        ]
+      },
+      "duration": {
+        "value": null,
+        "evidence": []
+      },
+      "deadline": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    "warnings": [
+      "商品分类根据商品描述推断，仅为可编辑建议，请人工核对"
+    ]
+  },
+  "providerCalls": {
+    "ocr": 1,
+    "extraction": 1
+  },
+  "scope": "real browser, real cloud providers, real FastAPI and isolated SQLite; synthetic receipt only"
+}

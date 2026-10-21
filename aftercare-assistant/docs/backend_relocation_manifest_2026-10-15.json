@@ -1,0 +1,566 @@
+{
+  "title": "Standalone backend relocation manifest",
+  "date": "2026-10-15",
+  "original_root": "project/",
+  "destination_root": "aftercare-assistant/",
+  "private_configuration_read": false,
+  "immediate_sha_check": {
+    "matched": 64,
+    "total": 64,
+    "differences": [],
+    "note": "Checked immediately after moving; the duplicate root requirements was still present at this checkpoint, before consolidation."
+  },
+  "final_inventory": {
+    "total": 64,
+    "byte_identical": 61,
+    "intentionally_adjusted": 3,
+    "core_source_files_byte_identical": 44,
+    "sql_files_byte_identical": 2
+  },
+  "records": [
+    {
+      "original_path": "src/buycare/__init__.py",
+      "destination_path": "backend/src/buycare/__init__.py",
+      "sha256_before": "544017A1D74512B0D8116D1B923012FACBC379A636FEC3147B6870108B3F1701",
+      "sha256_after": "544017A1D74512B0D8116D1B923012FACBC379A636FEC3147B6870108B3F1701",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/bootstrap.py",
+      "destination_path": "backend/src/buycare/bootstrap.py",
+      "sha256_before": "202A5E53EC1F1C6561640C81A576FFB5342C28DAAF07B839BFFB4038E25EE572",
+      "sha256_after": "202A5E53EC1F1C6561640C81A576FFB5342C28DAAF07B839BFFB4038E25EE572",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/config.py",
+      "destination_path": "backend/src/buycare/config.py",
+      "sha256_before": "069DE2DE6D309F743446743D8E4451079A63201F9369A85DDB9E4B9FF0A2C2EF",
+      "sha256_after": "069DE2DE6D309F743446743D8E4451079A63201F9369A85DDB9E4B9FF0A2C2EF",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/demo.py",
+      "destination_path": "backend/src/buycare/demo.py",
+      "sha256_before": "01BDE096F9FA000AE21CFA4207CE0FE544DE5F1A88EC1D001C088CF8D8B5FEC1",
+      "sha256_after": "01BDE096F9FA000AE21CFA4207CE0FE544DE5F1A88EC1D001C088CF8D8B5FEC1",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/__init__.py",
+      "destination_path": "backend/src/buycare/adapters/__init__.py",
+      "sha256_before": "3B8B87809F270B9D8AE9CB91AE323BBDBABA32CC731D7ED12FF232E1A4E508AD",
+      "sha256_after": "3B8B87809F270B9D8AE9CB91AE323BBDBABA32CC731D7ED12FF232E1A4E508AD",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/llm/__init__.py",
+      "destination_path": "backend/src/buycare/adapters/llm/__init__.py",
+      "sha256_before": "656D83B562E12207C5178FEE52EC9BE23DD4977487F4A16AC6A4872968E4CC19",
+      "sha256_after": "656D83B562E12207C5178FEE52EC9BE23DD4977487F4A16AC6A4872968E4CC19",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/llm/deepseek.py",
+      "destination_path": "backend/src/buycare/adapters/llm/deepseek.py",
+      "sha256_before": "132C7627A5955F6FB3B9CF5F5AED3EABFD6F7B2B2EFB830F2C8D7804505320B1",
+      "sha256_after": "132C7627A5955F6FB3B9CF5F5AED3EABFD6F7B2B2EFB830F2C8D7804505320B1",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/llm/fake.py",
+      "destination_path": "backend/src/buycare/adapters/llm/fake.py",
+      "sha256_before": "3A5601FC3149C56A0038592B52E46B71CE1E0FBC1ED23CCA08F777E0D699D944",
+      "sha256_after": "3A5601FC3149C56A0038592B52E46B71CE1E0FBC1ED23CCA08F777E0D699D944",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/ocr/__init__.py",
+      "destination_path": "backend/src/buycare/adapters/ocr/__init__.py",
+      "sha256_before": "73F5ACBBEA8A928FA372865AB29207B7D67EF747ABC61CCF53EF3FA7F5CF72C5",
+      "sha256_after": "73F5ACBBEA8A928FA372865AB29207B7D67EF747ABC61CCF53EF3FA7F5CF72C5",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/ocr/deepseek_vision.py",
+      "destination_path": "backend/src/buycare/adapters/ocr/deepseek_vision.py",
+      "sha256_before": "8CEC636E61ECB1A67B4A8C08E5A29C9F758C63AB46CE429EFEF885019802ACC2",
+      "sha256_after": "8CEC636E61ECB1A67B4A8C08E5A29C9F758C63AB46CE429EFEF885019802ACC2",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/ocr/fake.py",
+      "destination_path": "backend/src/buycare/adapters/ocr/fake.py",
+      "sha256_before": "DD4A076541F34120128786F2053BBDCE5A8036E2C167860F4F5248BE06586729",
+      "sha256_after": "DD4A076541F34120128786F2053BBDCE5A8036E2C167860F4F5248BE06586729",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/ocr/paddle.py",
+      "destination_path": "backend/src/buycare/adapters/ocr/paddle.py",
+      "sha256_before": "E57022AF015B141D953CA19E228FE6C909A741EECAE3BEFD9A87657E7F7282A7",
+      "sha256_after": "E57022AF015B141D953CA19E228FE6C909A741EECAE3BEFD9A87657E7F7282A7",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/storage/__init__.py",
+      "destination_path": "backend/src/buycare/adapters/storage/__init__.py",
+      "sha256_before": "839A09F243810295598B812FE7398B08AEB1D1527A4F74FAD825094E6DF6CA09",
+      "sha256_after": "839A09F243810295598B812FE7398B08AEB1D1527A4F74FAD825094E6DF6CA09",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/storage/deadline_store.py",
+      "destination_path": "backend/src/buycare/adapters/storage/deadline_store.py",
+      "sha256_before": "6E680B6A725ED52E59D1169FCC2F67F114CB4FA00911F0826271475050E25016",
+      "sha256_after": "6E680B6A725ED52E59D1169FCC2F67F114CB4FA00911F0826271475050E25016",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/storage/dossier_repo.py",
+      "destination_path": "backend/src/buycare/adapters/storage/dossier_repo.py",
+      "sha256_before": "D739EA7A373224F519E1F32BE3E2DA8EA8CDA4CE2187129FF0F3A695E711772B",
+      "sha256_after": "D739EA7A373224F519E1F32BE3E2DA8EA8CDA4CE2187129FF0F3A695E711772B",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/storage/evidence_files.py",
+      "destination_path": "backend/src/buycare/adapters/storage/evidence_files.py",
+      "sha256_before": "484FC673DA6DA9687C475AD30CA65A8E949E95E3FDB3904BE714A451ADDEAF3F",
+      "sha256_after": "484FC673DA6DA9687C475AD30CA65A8E949E95E3FDB3904BE714A451ADDEAF3F",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/storage/evidence_repo.py",
+      "destination_path": "backend/src/buycare/adapters/storage/evidence_repo.py",
+      "sha256_before": "B9D9DB6FC70E0B2850A923D32006710AC4C20DCB2253A7D3134B7520D0BD1F79",
+      "sha256_after": "B9D9DB6FC70E0B2850A923D32006710AC4C20DCB2253A7D3134B7520D0BD1F79",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/storage/json_store.py",
+      "destination_path": "backend/src/buycare/adapters/storage/json_store.py",
+      "sha256_before": "53C900A74CA9C31DA6C514E157AFD1E2546D7B066356AB9CE8CEA3CA67438E4D",
+      "sha256_after": "53C900A74CA9C31DA6C514E157AFD1E2546D7B066356AB9CE8CEA3CA67438E4D",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/adapters/storage/review_repo.py",
+      "destination_path": "backend/src/buycare/adapters/storage/review_repo.py",
+      "sha256_before": "78CAABFED669944222EA6A52B87EED98BF94CF807B26712C606EFD64A504FBBB",
+      "sha256_after": "78CAABFED669944222EA6A52B87EED98BF94CF807B26712C606EFD64A504FBBB",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/application/__init__.py",
+      "destination_path": "backend/src/buycare/application/__init__.py",
+      "sha256_before": "1ABB4C56E1B17692ACB0C6622389375153AA43C8AB76BDC7D9FC993B59018443",
+      "sha256_after": "1ABB4C56E1B17692ACB0C6622389375153AA43C8AB76BDC7D9FC993B59018443",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/application/confirm_and_calculate.py",
+      "destination_path": "backend/src/buycare/application/confirm_and_calculate.py",
+      "sha256_before": "12BA4437163C8935CF38583D7D7ABEB798D660B06E451BACD9E07AE897E04AD2",
+      "sha256_after": "12BA4437163C8935CF38583D7D7ABEB798D660B06E451BACD9E07AE897E04AD2",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/application/ports.py",
+      "destination_path": "backend/src/buycare/application/ports.py",
+      "sha256_before": "4312326EBC72C58B1626E5942CF7831666EEA08B656B814AA6AA394E9A8FC7B6",
+      "sha256_after": "4312326EBC72C58B1626E5942CF7831666EEA08B656B814AA6AA394E9A8FC7B6",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/application/process_evidence.py",
+      "destination_path": "backend/src/buycare/application/process_evidence.py",
+      "sha256_before": "13A3AC7D9F5573C4D24DC3AE1682C2EA7249242CF109413559268612CE3870B1",
+      "sha256_after": "13A3AC7D9F5573C4D24DC3AE1682C2EA7249242CF109413559268612CE3870B1",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/__init__.py",
+      "destination_path": "backend/src/buycare/modules/__init__.py",
+      "sha256_before": "F6D9848AD419EE271D8B35828259A03CEE4A79E85F6075FCF64CA3EDC288B1C3",
+      "sha256_after": "F6D9848AD419EE271D8B35828259A03CEE4A79E85F6075FCF64CA3EDC288B1C3",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/deadlines/__init__.py",
+      "destination_path": "backend/src/buycare/modules/deadlines/__init__.py",
+      "sha256_before": "A1FE06C3DF506578C1E76D1202DD6C3CAF34ABE80944ECB6ED2D7956329FAEB9",
+      "sha256_after": "A1FE06C3DF506578C1E76D1202DD6C3CAF34ABE80944ECB6ED2D7956329FAEB9",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/deadlines/domain.py",
+      "destination_path": "backend/src/buycare/modules/deadlines/domain.py",
+      "sha256_before": "9F7D1CF78A6ADE12B0E39D0420DF553B3996E7AF83D78846649AB951A65C9BB9",
+      "sha256_after": "9F7D1CF78A6ADE12B0E39D0420DF553B3996E7AF83D78846649AB951A65C9BB9",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/deadlines/rules.py",
+      "destination_path": "backend/src/buycare/modules/deadlines/rules.py",
+      "sha256_before": "DFB7D3EBC240E9FF18433CD02B88E05001F275CCB50AA6B7E07BC0487DB0CEC0",
+      "sha256_after": "DFB7D3EBC240E9FF18433CD02B88E05001F275CCB50AA6B7E07BC0487DB0CEC0",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/deadlines/service.py",
+      "destination_path": "backend/src/buycare/modules/deadlines/service.py",
+      "sha256_before": "E09FDFC068C7C14105F71F5C30CDE70C0FEB89753BCFED8D616C703C848CA42E",
+      "sha256_after": "E09FDFC068C7C14105F71F5C30CDE70C0FEB89753BCFED8D616C703C848CA42E",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/dossiers/__init__.py",
+      "destination_path": "backend/src/buycare/modules/dossiers/__init__.py",
+      "sha256_before": "4AE48C010ECC926FB3E7F38A162C270844F04A0F2CA39A9CB54FBE402BCF8F73",
+      "sha256_after": "4AE48C010ECC926FB3E7F38A162C270844F04A0F2CA39A9CB54FBE402BCF8F73",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/dossiers/domain.py",
+      "destination_path": "backend/src/buycare/modules/dossiers/domain.py",
+      "sha256_before": "A2D155EB2652B8D3A100EAABC53529B8C942DF65944D7BC537E9DF9800483ECE",
+      "sha256_after": "A2D155EB2652B8D3A100EAABC53529B8C942DF65944D7BC537E9DF9800483ECE",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/dossiers/ports.py",
+      "destination_path": "backend/src/buycare/modules/dossiers/ports.py",
+      "sha256_before": "D75B75E84C00FC3AC21853D7D587D2CD3A5419DFC1FD39EFD03A9791C4B42F51",
+      "sha256_after": "D75B75E84C00FC3AC21853D7D587D2CD3A5419DFC1FD39EFD03A9791C4B42F51",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/dossiers/service.py",
+      "destination_path": "backend/src/buycare/modules/dossiers/service.py",
+      "sha256_before": "D9C93622A76099281D93A6D5FB15270F717272043C3BBFC8A99C2A7FEF1165C3",
+      "sha256_after": "D9C93622A76099281D93A6D5FB15270F717272043C3BBFC8A99C2A7FEF1165C3",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/evidence/__init__.py",
+      "destination_path": "backend/src/buycare/modules/evidence/__init__.py",
+      "sha256_before": "E9F895E4E6F866175216A9B11ABD9D945075F4EBFE46B233B182AFE8B30D0DE0",
+      "sha256_after": "E9F895E4E6F866175216A9B11ABD9D945075F4EBFE46B233B182AFE8B30D0DE0",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/evidence/domain.py",
+      "destination_path": "backend/src/buycare/modules/evidence/domain.py",
+      "sha256_before": "7D33542CC6982D23AEB35B36CB7460ADA697FAF37D6E227D3883D2A385AD014A",
+      "sha256_after": "7D33542CC6982D23AEB35B36CB7460ADA697FAF37D6E227D3883D2A385AD014A",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/evidence/ports.py",
+      "destination_path": "backend/src/buycare/modules/evidence/ports.py",
+      "sha256_before": "14B337C907AD59E7F1602050703FAFDEE257CDB36C7070AC6F587AACB554141A",
+      "sha256_after": "14B337C907AD59E7F1602050703FAFDEE257CDB36C7070AC6F587AACB554141A",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/evidence/service.py",
+      "destination_path": "backend/src/buycare/modules/evidence/service.py",
+      "sha256_before": "DB5FE35A358BE6D5769C19E6721E5E42451C719B01F7A52C7BED40DAE82CEB86",
+      "sha256_after": "DB5FE35A358BE6D5769C19E6721E5E42451C719B01F7A52C7BED40DAE82CEB86",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/extraction/__init__.py",
+      "destination_path": "backend/src/buycare/modules/extraction/__init__.py",
+      "sha256_before": "373C84FBF907449639D179E3B763F06E7E6A54699595C1AA1E9660470464E112",
+      "sha256_after": "373C84FBF907449639D179E3B763F06E7E6A54699595C1AA1E9660470464E112",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/extraction/domain.py",
+      "destination_path": "backend/src/buycare/modules/extraction/domain.py",
+      "sha256_before": "D4725B72B910CC75E62D0AD9E08E63B4D7A7AC68D9E9A825411DA9BF870CED0C",
+      "sha256_after": "D4725B72B910CC75E62D0AD9E08E63B4D7A7AC68D9E9A825411DA9BF870CED0C",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/extraction/ports.py",
+      "destination_path": "backend/src/buycare/modules/extraction/ports.py",
+      "sha256_before": "BAC47BE635B54FDF68A6DACD766D87130F3DB0BB9595BF5F1857877A0455EEE5",
+      "sha256_after": "BAC47BE635B54FDF68A6DACD766D87130F3DB0BB9595BF5F1857877A0455EEE5",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/extraction/service.py",
+      "destination_path": "backend/src/buycare/modules/extraction/service.py",
+      "sha256_before": "EE95FA701E83D52F6B3D048E7653FB606B314D2C181E6159CC8D25C28FC11E37",
+      "sha256_after": "EE95FA701E83D52F6B3D048E7653FB606B314D2C181E6159CC8D25C28FC11E37",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/review/__init__.py",
+      "destination_path": "backend/src/buycare/modules/review/__init__.py",
+      "sha256_before": "CB630E30DFCF534E925AA798D79F4358DAA7743808AC75C9F728A205A043E326",
+      "sha256_after": "CB630E30DFCF534E925AA798D79F4358DAA7743808AC75C9F728A205A043E326",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/review/domain.py",
+      "destination_path": "backend/src/buycare/modules/review/domain.py",
+      "sha256_before": "B9FE5EC7DF3D284C2E236674CFC259251A5C699076E800C24496B7EE595DAC54",
+      "sha256_after": "B9FE5EC7DF3D284C2E236674CFC259251A5C699076E800C24496B7EE595DAC54",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/review/ports.py",
+      "destination_path": "backend/src/buycare/modules/review/ports.py",
+      "sha256_before": "0F8E52D345978B7F9BE3CDAD43A66A6CF7B90B88094E1AB76DEA504331B9A542",
+      "sha256_after": "0F8E52D345978B7F9BE3CDAD43A66A6CF7B90B88094E1AB76DEA504331B9A542",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "src/buycare/modules/review/service.py",
+      "destination_path": "backend/src/buycare/modules/review/service.py",
+      "sha256_before": "A1939C69C7819540E87556C1076CC6E9CEDBC1838B49E002FAC97ECE77D099BC",
+      "sha256_after": "A1939C69C7819540E87556C1076CC6E9CEDBC1838B49E002FAC97ECE77D099BC",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/__init__.py",
+      "destination_path": "backend/tests/__init__.py",
+      "sha256_before": "A9A2F171CA70520EEF30155D7C8BF8862654A303E2636498C4A289ABFB4E7512",
+      "sha256_after": "A9A2F171CA70520EEF30155D7C8BF8862654A303E2636498C4A289ABFB4E7512",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/fixtures/__init__.py",
+      "destination_path": "backend/tests/fixtures/__init__.py",
+      "sha256_before": "6CDA6749EE0ABB39319EB5E5398C178CB917F45D4581028690AE9840FF6169C7",
+      "sha256_after": "6CDA6749EE0ABB39319EB5E5398C178CB917F45D4581028690AE9840FF6169C7",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/integration/__init__.py",
+      "destination_path": "backend/tests/integration/__init__.py",
+      "sha256_before": "56B8A4EA07B0BA75E01145BBA51A7622CAB27F05F61C6A80F8BAA1DFA0C9BBF2",
+      "sha256_after": "56B8A4EA07B0BA75E01145BBA51A7622CAB27F05F61C6A80F8BAA1DFA0C9BBF2",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/integration/test_confirm_recovery.py",
+      "destination_path": "backend/tests/integration/test_confirm_recovery.py",
+      "sha256_before": "AD5C5258A73F1E8F175BC384DEBE2A3DDB015D0CD22B3803CC18E66C86B8C758",
+      "sha256_after": "AD5C5258A73F1E8F175BC384DEBE2A3DDB015D0CD22B3803CC18E66C86B8C758",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/integration/test_core_flow.py",
+      "destination_path": "backend/tests/integration/test_core_flow.py",
+      "sha256_before": "83E19573A3C508F84F3627EBCD5685B581C27D3E77F15AC4B67D4AE72807CFFC",
+      "sha256_after": "83E19573A3C508F84F3627EBCD5685B581C27D3E77F15AC4B67D4AE72807CFFC",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/unit/test_deadlines.py",
+      "destination_path": "backend/tests/unit/test_deadlines.py",
+      "sha256_before": "C9BB95EC92DF503CD55577C396D5BD2D100854210A07D9FB7D3CD612F1B5870D",
+      "sha256_after": "C9BB95EC92DF503CD55577C396D5BD2D100854210A07D9FB7D3CD612F1B5870D",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/unit/test_deepseek_vision_ocr.py",
+      "destination_path": "backend/tests/unit/test_deepseek_vision_ocr.py",
+      "sha256_before": "15CEE8C2892D7C5E8BD643B845FF0F1F0E4910AB50407D293106D3827BC7408F",
+      "sha256_after": "15CEE8C2892D7C5E8BD643B845FF0F1F0E4910AB50407D293106D3827BC7408F",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/unit/test_dependency_boundaries.py",
+      "destination_path": "backend/tests/unit/test_dependency_boundaries.py",
+      "sha256_before": "73DFF5635E80A8F03DC8E4802512382C8890912C827310E17EE9D4D3DA83AD97",
+      "sha256_after": "73DFF5635E80A8F03DC8E4802512382C8890912C827310E17EE9D4D3DA83AD97",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/unit/test_dossiers.py",
+      "destination_path": "backend/tests/unit/test_dossiers.py",
+      "sha256_before": "F9BB6CCA33987E2685E4D1320C69FFABC008E424340F4698133FD61D36349E4B",
+      "sha256_after": "F9BB6CCA33987E2685E4D1320C69FFABC008E424340F4698133FD61D36349E4B",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/unit/test_evidence.py",
+      "destination_path": "backend/tests/unit/test_evidence.py",
+      "sha256_before": "6C1F41A915BA2646E6DF761B74CE7E55EAD82EAB8E0ACE1BF6D7CEAA245679F6",
+      "sha256_after": "6C1F41A915BA2646E6DF761B74CE7E55EAD82EAB8E0ACE1BF6D7CEAA245679F6",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/unit/test_extraction.py",
+      "destination_path": "backend/tests/unit/test_extraction.py",
+      "sha256_before": "6F94DF8BAE60008E86ACCDA4350987A55E263B8654F75685C05420C30F6DC4B6",
+      "sha256_after": "6F94DF8BAE60008E86ACCDA4350987A55E263B8654F75685C05420C30F6DC4B6",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/unit/test_paddle_ocr_adapter.py",
+      "destination_path": "backend/tests/unit/test_paddle_ocr_adapter.py",
+      "sha256_before": "D55362DB904367D62DC75A76F9A828CE7A406D757A01DD89B3835698390E5B9C",
+      "sha256_after": "D55362DB904367D62DC75A76F9A828CE7A406D757A01DD89B3835698390E5B9C",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/unit/test_provider_config.py",
+      "destination_path": "backend/tests/unit/test_provider_config.py",
+      "sha256_before": "8E041952DB09B5883083926913C05F821A67F9DCCC7E329C017C1E4CD38D1915",
+      "sha256_after": "5D568EA03FC9BCCE9681D6F617A64A2C308C3A66F77902118A5E8BAF4546DDE2",
+      "status": "intentionally_adjusted",
+      "reason": "Isolated the CLI environment test working directory to avoid reading the private backend .env."
+    },
+    {
+      "original_path": "tests/unit/test_review.py",
+      "destination_path": "backend/tests/unit/test_review.py",
+      "sha256_before": "1998246910ADFAC2DB9E2915E72EBB39D50475114F42D11B721847BB2ADEFEA0",
+      "sha256_after": "1998246910ADFAC2DB9E2915E72EBB39D50475114F42D11B721847BB2ADEFEA0",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "tests/unit/test_storage_json.py",
+      "destination_path": "backend/tests/unit/test_storage_json.py",
+      "sha256_before": "FC39B407D0A60E5C88C8AB2ECFDDA0E63F286A313EB542CA8D46210D5AFF7817",
+      "sha256_after": "FC39B407D0A60E5C88C8AB2ECFDDA0E63F286A313EB542CA8D46210D5AFF7817",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "pyproject.toml",
+      "destination_path": "backend/pyproject.toml",
+      "sha256_before": "AA2F5ACA64774417AF58DF3C477A559D02663900CE57E7A4EB8592442C52AFA3",
+      "sha256_after": "0C10B42C4CB9C63DF1024B122B4B928E4628A6D989C30F11B20B82C84F8E1DDF",
+      "status": "intentionally_adjusted",
+      "reason": "Adjusted setuptools discovery to include buycare and app, including packaged SQL."
+    },
+    {
+      "original_path": "requirements.txt",
+      "destination_path": "backend/requirements.txt",
+      "sha256_before": "675A9D8CBFF281E45CA813CAF06EE07F0F7F82E7DD2E40E88726053CA3B8A50C",
+      "sha256_after": "53B06AC69A03BFA9C112218F527A77220FB6CBF088168E9F99B203B3A9327EA5",
+      "status": "intentionally_adjusted",
+      "reason": "Removed the duplicate root requirements; backend requirements already contains every runtime requirement plus pytest."
+    },
+    {
+      "original_path": ".env.example",
+      "destination_path": "backend/cli.env.example",
+      "sha256_before": "72D41F13121A5AF28B2EFC8455EB1A95B0B225EB45DF2FE9B433223C8A2FD87C",
+      "sha256_after": "72D41F13121A5AF28B2EFC8455EB1A95B0B225EB45DF2FE9B433223C8A2FD87C",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "aftercare-assistant/backend/migrations/0001_init.sql",
+      "destination_path": "backend/app/migrations/0001_init.sql",
+      "sha256_before": "E0621FBABAED35C5655FA7C23F00FC706B6C1213D03C49089AA152A83F11D5E4",
+      "sha256_after": "E0621FBABAED35C5655FA7C23F00FC706B6C1213D03C49089AA152A83F11D5E4",
+      "status": "byte_identical"
+    },
+    {
+      "original_path": "aftercare-assistant/backend/migrations/0002_idempotency_attempt.sql",
+      "destination_path": "backend/app/migrations/0002_idempotency_attempt.sql",
+      "sha256_before": "150A04C5C42C26D91DC889D09189041B53F6BBE25D937F8BD7E32F9AA73BF412",
+      "sha256_after": "150A04C5C42C26D91DC889D09189041B53F6BBE25D937F8BD7E32F9AA73BF412",
+      "status": "byte_identical"
+    }
+  ],
+  "other_required_changes": [
+    {
+      "path": "backend/app/repositories/database.py",
+      "purpose": "Resolve SQL inside app/migrations for both editable and wheel installations."
+    },
+    {
+      "path": "backend/app/migrations/__init__.py",
+      "purpose": "Mark migration resources as part of the app package."
+    },
+    {
+      "path": "backend/pytest.ini",
+      "purpose": "Collect all tests and resolve the local src directory."
+    },
+    {
+      "path": "backend/tests/test_high_jobs_exports.py",
+      "purpose": "Point recovery subprocess PYTHONPATH to backend/src."
+    },
+    {
+      "path": "backend/tests/test_high_idempotency.py",
+      "purpose": "Read the relocated app/migrations SQL resources."
+    }
+  ],
+  "environment": {
+    "venv": "backend/.venv",
+    "installation": "uv venv --seed, then requirements.txt plus editable project; no Paddle extra",
+    "python_version": "3.11.16",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "Pygments": "2.21.0",
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "anyio": "4.15.1",
+      "buycare": "0.1.0",
+      "certifi": "2026.7.22",
+      "click": "8.5.0",
+      "colorama": "0.4.6",
+      "fastapi": "0.143.1",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.13.1",
+      "httptools": "0.9.0",
+      "httpx": "0.28.1",
+      "httpx2": "2.13.1",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "jiter": "0.17.0",
+      "openai": "3.31.0",
+      "opentelemetry-api": "1.45.1",
+      "packaging": "26.3",
+      "pillow": "12.3.0",
+      "pip": "26.2.1",
+      "pluggy": "1.6.0",
+      "pydantic": "2.14.1",
+      "pydantic_core": "2.50.1",
+      "pytest": "9.1.1",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.32",
+      "setuptools": "84.0.0",
+      "sniffio": "1.3.1",
+      "starlette": "1.8.0",
+      "truststore": "0.10.5",
+      "typing-inspection": "0.4.4",
+      "typing_extensions": "4.16.0",
+      "uvicorn": "0.54.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.2",
+      "wheel": "0.48.0"
+    },
+    "paddle_installed": false,
+    "paddleocr_installed": false
+  },
+  "validation": {
+    "python_tests_passed": 548,
+    "core_tests": 290,
+    "http_tests": 258,
+    "duration_seconds": 14.94,
+    "pytest_cache_disabled": true,
+    "bytecode_disabled": true,
+    "runner_network_connections_blocked": true,
+    "synthetic_providers_and_isolated_data": true,
+    "real_cloud_calls": false,
+    "wheel": {
+      "filename": "buycare-0.1.0-py3-none-any.whl",
+      "size_bytes": 132591,
+      "includes_api": true,
+      "includes_core": true,
+      "sql_resources": [
+        "app/migrations/0001_init.sql",
+        "app/migrations/0002_idempotency_attempt.sql"
+      ],
+      "note": "Wheel was handed to the parent agent for a separate isolated installation check; transient build files are not runtime dependencies."
+    }
+  }
+}

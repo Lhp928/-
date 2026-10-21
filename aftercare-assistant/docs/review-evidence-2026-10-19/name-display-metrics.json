@@ -1,0 +1,13 @@
+{
+  "scope": "Synthetic 60-character item; isolated test database; no OCR API call",
+  "confirmationAfterReload": {
+    "clientHeight": 58,
+    "clientWidth": 459,
+    "fieldSizing": "content",
+    "length": 60,
+    "scrollHeight": 58,
+    "scrollWidth": 459,
+    "tag": "TEXTAREA",
+    "value": "合成测试商品：轻奢客厅沙发地垫防水耐磨免洗可擦可定制四季通用家居地毯繁星款升级防水140×200厘米加厚耐磨【末尾可见】"
+  }
+}

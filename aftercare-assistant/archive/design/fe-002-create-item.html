@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>售后有据 · 手动添加物品 原型</title>
+<style>
+:root {
+  --yj-bg: #ffffff;
+  --yj-chrome: #f5f5f7;
+  --yj-side: #f0f0f2;
+  --yj-label: #1d1d1f;
+  --yj-secondary: #727276;
+  --yj-line: #e9e9eb;
+  --yj-fill: #f5f5f7;
+  --yj-selected: #eaf2ff;
+  --yj-blue: #0071e3;
+  --yj-blue-button: #0071e3;
+  --yj-white: #ffffff;
+  --yj-orange: #a56613;
+  --yj-orange-fill: #fff8ed;
+  --yj-green: #257c45;
+  --yj-shadow: #0000000c;
+  --yj-radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--yj-label);
+  background: #e8e8ed;
+  -webkit-font-smoothing: antialiased;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { border: 0; background: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; }
+button:not(:disabled):active { filter: brightness(.9); }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--yj-blue);
+  outline-offset: 2px;
+}
+
+/* ===== 原型外壳 ===== */
+.prototype-shell {
+  width: 100%;
+  max-width: 1200px;
+  background: var(--yj-bg);
+  border: 1px solid var(--yj-line);
+  border-radius: 16px;
+  box-shadow: 0 12px 42px var(--yj-shadow);
+  overflow: hidden;
+}
+
+.prototype-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--yj-line);
+  background: var(--yj-chrome);
+}
+
+.prototype-title { font-size: 14px; font-weight: 600; letter-spacing: -0.3px; }
+.prototype-badge { font-size: 10px; color: var(--yj-secondary); background: var(--yj-fill); padding: 3px 8px; border-radius: 5px; }
+
+/* ===== 工作区预览（FE-001 简化版） ===== */
+.workspace-preview {
+  display: grid;
+  grid-template-columns: 130px 1fr 1fr;
+  min-height: 500px;
+}
+
+.sidebar-preview {
+  background: var(--yj-side);
+  border-right: 1px solid var(--yj-line);
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sidebar-brand-symbol {
+  width: 22px; height: 24px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px 5px 8px 5px;
+  display: grid; place-items: center;
+  font-size: 10px;
+}
+
+.sidebar-nav { display: grid; gap: 3px; }
+
+.sidebar-nav-btn {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; text-align: left;
+  padding: 7px 8px; min-height: 32px;
+  border-radius: 6px; font-size: 11px;
+}
+
+.sidebar-nav-btn[aria-current="page"] {
+  background: var(--yj-blue-button);
+  color: var(--yj-white); font-weight: 500;
+}
+
+.list-preview {
+  border-right: 1px solid var(--yj-line);
+  padding: 12px 8px;
+  background: var(--yj-bg);
+}
+
+.list-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px; border-radius: 7px;
+  font-size: 11px; text-align: left; width: 100%;
+}
+
+.list-row[aria-current="true"] { background: var(--yj-selected); }
+
+.list-thumb {
+  width: 36px; height: 40px;
+  background: var(--yj-fill);
+  border: 1px solid var(--yj-line);
+  border-radius: 6px;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+
+/* 产品示意图（CSS 绘图形，非 emoji） */
+.list-thumb-art {
+  width: 28px; height: 32px;
+  position: relative;
+}
+
+.list-thumb-art--headphones {
+  width: 22px; height: 26px;
+  border: 3px solid #5e626a;
+  border-bottom: 0;
+  border-radius: 13px 13px 0 0;
+  position: relative;
+  top: 3px;
+}
+
+.list-thumb-art--coffee {
+  width: 18px; height: 24px;
+  background: linear-gradient(90deg, #959ba0, #e1e4e6 28%, #b5bbc0 70%, #878d91);
+  border-radius: 3px 3px 1px 1px;
+  position: relative;
+  top: 4px;
+}
+
+.list-thumb-art--lamp {
+  height: 24px; width: 3px;
+  background: #62676d;
+  border-radius: 2px;
+  margin: 4px auto 0;
+}
+
+.list-thumb-art--keyboard {
+  width: 24px; height: 14px;
+  background: linear-gradient(#e2e4e7, #b2b7bc);
+  border-radius: 2px;
+  border: 1px solid #9ca0a6;
+  padding: 1px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-top: 8px;
+}
+
+.list-thumb-art--keyboard::before {
+  content: "";
+  grid-column: span 4;
+  height: 1px;
+  background: #9da2a8;
+}
+
+.list-thumb-art--generic {
+  width: 22px; height: 26px;
+  background: var(--yj-fill);
+  border: 1.5px dashed var(--yj-secondary);
+  border-radius: 4px;
+  position: relative;
+  top: 3px;
+}
+
+.list-thumb-art--generic::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px; height: 8px;
+  background: var(--yj-secondary);
+  opacity: 0.4;
+}
+
+.detail-preview { padding: 16px; min-width: 0; }
+.detail-h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.detail-meta { font-size: 10px; color: var(--yj-secondary); margin-bottom: 12px; }
+
+.add-btn-inline {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; background: var(--yj-blue-button);
+  color: var(--yj-white); border-radius: 7px;
+  font-size: 12px; min-height: 36px;
+}
+
+.add-btn-inline:disabled { opacity: 0.4; cursor: default; }
+
+/* ===== 遮罩与对话框 ===== */
+.scrim {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.32);
+  display: grid; place-items: center;
+  padding: 24px; z-index: 100;
+}
+
+.dialog {
+  width: 100%; max-width: 480px;
+  max-height: 90vh;
+  background: var(--yj-bg);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.dialog-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--yj-line);
+  flex-shrink: 0;
+}
+
+.dialog-title { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
+
+.dialog-close {
+  width: 44px; height: 44px;
+  border-radius: 7px;
+  display: grid; place-items: center;
+  color: var(--yj-secondary);
+}
+
+.dialog-close:hover { background: var(--yj-fill); }
+
+.dialog-body {
+  padding: 18px 22px 16px;
+  overflow-y: auto;
+  display: grid; gap: 14px;
+}
+
+.dialog-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; padding: 12px 22px 18px;
+  border-top: 1px solid var(--yj-line);
+  flex-shrink: 0;
+}
+
+.btn {
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-size: 12px;
+  min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; white-space: nowrap;
+}
+
+.btn-secondary { border: 1px solid var(--yj-line); background: var(--yj-bg); }
+.btn-primary { background: var(--yj-blue-button); color: var(--yj-white); }
+.btn-primary:disabled { opacity: 0.4; cursor: default; }
+.btn-orange { background: var(--yj-orange); color: var(--yj-white); }
+
+/* ===== 表单字段 ===== */
+.field { display: grid; gap: 5px; }
+
+.field-label {
+  font-size: 11px; font-weight: 550;
+  color: var(--yj-label);
+  display: flex; align-items: center; gap: 4px;
+}
+
+.field-label .required { color: var(--yj-orange); font-size: 10px; }
+
+.field-input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--yj-line);
+  border-radius: 7px;
+  background: var(--yj-bg);
+  font-size: 13px;
+  color: var(--yj-label);
+  box-shadow: 0 1px 2px var(--yj-shadow) inset;
+  transition: border-color 0.15s;
+}
+
+.field-input:focus { border-color: var(--yj-blue); }
+.field-input--error { border-color: var(--yj-orange); }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.field-error {
+  font-size: 10px; color: var(--yj-orange);
+  margin-top: 2px; line-height: 1.4;
+}
+
+.field-hint {
+  font-size: 10px; color: var(--yj-secondary);
+  margin-top: 2px;
+}
+
+.field-select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--yj-line);
+  border-radius: 7px;
+  background: var(--yj-bg);
+  font-size: 13px;
+  color: var(--yj-label);
+}
+
+/* ===== 状态标签 ===== */
+.status-toast {
+  margin: 0 22px 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.status-toast--error { background: var(--yj-orange-fill); color: var(--yj-orange); }
+.status-toast--success { background: var(--yj-selected); color: var(--yj-label); }
+
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid var(--yj-white);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== 演示控制区 ===== */
+.demo-controls {
+  margin: 0 22px;
+  padding: 10px 12px;
+  background: var(--yj-fill);
+  border-radius: 8px;
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+}
+
+.demo-controls-label {
+  font-size: 10px;
+  color: var(--yj-secondary);
+  font-weight: 550;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.demo-btn {
+  font-size: 10px;
+  padding: 4px 10px;
+  min-height: 28px;
+  border-radius: 5px;
+  border: 1px solid var(--yj-line);
+  background: var(--yj-bg);
+}
+
+.demo-btn:hover { background: var(--yj-fill); }
+.demo-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* ===== 模拟详情预览 ===== */
+.sim-detail {
+  margin: 0 22px 16px;
+  padding: 12px 14px;
+  background: var(--yj-chrome);
+  border-radius: 8px;
+  border: 1px solid var(--yj-line);
+}
+
+.sim-detail-name {
+  font-size: 14px; font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.sim-detail-row {
+  display: flex; justify-content: space-between;
+  font-size: 11px; padding: 3px 0;
+}
+
+.sim-detail-row span:first-child { color: var(--yj-secondary); }
+.sim-detail-row span:last-child { color: var(--yj-label); }
+
+.sim-detail-status {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; color: var(--yj-orange);
+  background: var(--yj-orange-fill);
+  padding: 3px 7px; border-radius: 5px;
+  margin-top: 8px;
+}
+
+.sim-detail-empty {
+  font-size: 10px; color: var(--yj-secondary);
+  margin-top: 8px;
+}
+
+.confirm-body { text-align: center; padding: 24px 22px 16px; }
+.confirm-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.confirm-text { font-size: 12px; color: var(--yj-secondary); }
+
+.success-body { padding: 24px 22px 20px; }
+.success-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--yj-green);
+  color: var(--yj-white);
+  display: grid; place-items: center;
+  margin: 0 auto 12px;
+  font-size: 22px;
+}
+
+.success-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.success-text { font-size: 12px; color: var(--yj-secondary); margin-bottom: 16px; }
+
+.prototype-notice {
+  margin: 0 22px;
+  padding: 8px 10px;
+  background: var(--yj-fill);
+  border-radius: 7px;
+  font-size: 10px;
+  color: var(--yj-secondary);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ===== 隐藏工具 ===== */
+.is-hidden { display: none !important; }
+
+/* ===== 手机顶部工具栏（仅手机显示） ===== */
+.mobile-toolbar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--yj-line);
+  background: var(--yj-bg);
+  flex-shrink: 0;
+}
+
+.mobile-toolbar-back {
+  width: 44px; height: 44px;
+  border-radius: 7px;
+  display: grid; place-items: center;
+  color: var(--yj-blue);
+  flex-shrink: 0;
+}
+
+.mobile-toolbar-back:hover { background: var(--yj-fill); }
+
+.mobile-toolbar-title {
+  font-size: 15px; font-weight: 600;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== 手机全屏表单 ===== */
+@media (max-width: 690px) {
+  body { padding: 0; }
+  .prototype-shell { border-radius: 0; box-shadow: none; min-height: 100vh; }
+  .workspace-preview { display: none; }
+
+  /* 手机：scrim 变成全屏层 */
+  .scrim {
+    position: fixed; inset: 0;
+    padding: 0;
+    background: var(--yj-bg);
+    display: flex; flex-direction: column;
+  }
+
+  .dialog {
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+    flex: 1;
+    display: flex; flex-direction: column;
+  }
+
+  /* 手机隐藏桌面对话框头部 */
+  .dialog-header { display: none; }
+
+  /* 显示手机顶部工具栏 */
+  .mobile-toolbar { display: flex; }
+
+  .dialog-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+  .dialog-footer { padding: 12px 18px 18px; }
+
+  .field-input { font-size: 16px; }
+  .field-select { font-size: 16px; }
+  .field-row { grid-template-columns: 1fr; }
+  .btn { min-height: 44px; }
+
+  .demo-controls { margin: 0 18px; }
+  .prototype-notice { margin: 0 18px; }
+  .sim-detail { margin: 0 18px 16px; }
+  .status-toast { margin: 0 18px 12px; }
+
+  /* 确认弹窗在手机上保持居中覆盖 */
+  #confirm-scrim {
+    background: rgba(0,0,0,.32);
+    padding: 24px;
+  }
+  #confirm-scrim .dialog {
+    max-width: 360px;
+    border-radius: 16px;
+    box-shadow: 0 24px 80px rgba(0,0,0,.25);
+    flex: none;
+    max-height: 90vh;
+  }
+  #confirm-scrim .dialog-header { display: flex; }
+
+  /* 成功状态在手机上保持居中覆盖 */
+  #success-scrim {
+    background: rgba(0,0,0,.32);
+    padding: 24px;
+  }
+  #success-scrim .dialog {
+    max-width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 24px 80px rgba(0,0,0,.25);
+    flex: none;
+    max-height: 90vh;
+  }
+  #success-scrim .dialog-header { display: flex; }
+}
+
+/* ===== 极窄屏 320px ===== */
+@media (max-width: 390px) {
+  .mobile-toolbar { padding: 10px 14px; gap: 6px; }
+  .dialog-body { padding: 14px 14px 12px; }
+  .dialog-footer { padding: 10px 14px 14px; }
+  .demo-controls { gap: 6px; padding: 8px 10px; }
+  .demo-btn { padding: 4px 8px; font-size: 9px; }
+  .status-toast { margin: 0 14px 10px; padding: 8px 10px; }
+  .prototype-notice { margin: 0 14px; }
+  .sim-detail { margin: 0 14px 14px; padding: 10px 12px; }
+  #confirm-scrim .dialog,
+  #success-scrim .dialog { margin: 0; }
+}
+
+/* ===== reduced-motion：保存中用静态提示替代 spinner ===== */
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; border-top-color: var(--yj-white); }
+}
+</style>
+</head>
+<body>
+
+<div class="prototype-shell" id="app">
+  <div id="workspace-background">
+  <header class="prototype-header">
+    <span class="prototype-title">售后有据 · 手动添加物品 原型</span>
+    <span class="prototype-badge">FE-002-A-R4 · 原型演示，不保存真实资料</span>
+  </header>
+
+  <!-- 工作区预览 -->
+  <div class="workspace-preview">
+    <aside class="sidebar-preview">
+      <div class="sidebar-brand">
+        <span class="sidebar-brand-symbol">✓</span> 售后有据
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-nav-btn" aria-current="page">全部物品</button>
+        <button class="sidebar-nav-btn">待补充</button>
+        <button class="sidebar-nav-btn" disabled>提醒</button>
+      </nav>
+    </aside>
+    <div class="list-preview">
+      <button class="list-row" aria-current="true">
+        <span class="list-thumb">
+          <span class="list-thumb-art list-thumb-art--headphones" aria-hidden="true"></span>
+        </span>
+        <span>降噪耳机<br><small style="color:var(--yj-secondary)">青禾数码店</small></span>
+      </button>
+      <button class="list-row">
+        <span class="list-thumb">
+          <span class="list-thumb-art list-thumb-art--coffee" aria-hidden="true"></span>
+        </span>
+        <span>半自动咖啡机<br><small style="color:var(--yj-secondary)">日常家电店</small></span>
+      </button>
+      <button class="list-row">
+        <span class="list-thumb">
+          <span class="list-thumb-art list-thumb-art--lamp" aria-hidden="true"></span>
+        </span>
+        <span>阅读台灯<br><small style="color:var(--yj-secondary)">木白家居</small></span>
+      </button>
+    </div>
+    <div class="detail-preview">
+      <p style="font-size:11px;color:var(--yj-secondary);margin-bottom:12px;">数码 / 耳机</p>
+      <p class="detail-h2">降噪耳机</p>
+      <p class="detail-meta">无线头戴式 · 深空灰</p>
+      <span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--yj-orange);background:var(--yj-orange-fill);padding:4px 7px;border-radius:5px;margin-bottom:16px;">待补充</span>
+      <p style="font-size:10px;color:var(--yj-secondary);">点击「添加」按钮打开新物品表单原型 ↓</p>
+    </div>
+  </div>
+
+  <!-- 触发按钮 -->
+  <div style="padding:16px 22px;border-top:1px solid var(--yj-line);background:var(--yj-chrome);">
+    <button class="add-btn-inline" id="open-add" type="button">
+      <span style="font-size:16px;line-height:1;">＋</span> 添加物品
+    </button>
+    <span style="font-size:10px;color:var(--yj-secondary);margin-left:12px;">点击查看表单原型</span>
+  </div>
+  </div>
+
+  <!-- ===== 主表单对话框（桌面居中 / 手机全屏） ===== -->
+  <div class="scrim is-hidden" id="dialog-scrim" aria-hidden="true" inert>
+    <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <!-- 桌面标题 -->
+      <div class="dialog-header">
+        <span class="dialog-title" id="dialog-title">添加物品</span>
+        <button class="dialog-close" id="btn-cancel" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <!-- 手机顶部工具栏 -->
+      <div class="mobile-toolbar">
+        <button class="mobile-toolbar-back" id="btn-mobile-back" type="button" aria-label="返回">
+          ←
+        </button>
+        <span class="mobile-toolbar-title">添加物品</span>
+        <button class="btn btn-primary" id="btn-mobile-save" type="button" style="font-size:11px;padding:6px 12px;min-height:44px;">保存</button>
+      </div>
+
+      <div class="prototype-notice is-hidden" id="prototype-notice">原型演示，不保存真实资料。保存仅模拟，不写入浏览器。</div>
+
+      <!-- 演示控制区（原型特有，用于切换成功/失败状态） -->
+      <div class="demo-controls" id="demo-controls">
+        <span class="demo-controls-label">原型演示控制</span>
+        <button class="demo-btn" id="demo-success" type="button">模拟成功</button>
+        <button class="demo-btn" id="demo-fail" type="button">模拟失败</button>
+      </div>
+
+      <!-- 错误 toast -->
+      <div class="status-toast status-toast--error is-hidden" id="toast-error" role="status" aria-live="polite">
+        <span id="toast-error-text">模拟保存失败，请重试。</span>
+      </div>
+
+      <div class="dialog-body" id="form-body">
+        <div class="field" id="field-name">
+          <label class="field-label" for="input-name">
+            物品名称 <span class="required">必填</span>
+          </label>
+          <input class="field-input" id="input-name" type="text" maxlength="60" placeholder="如：降噪耳机、半自动咖啡机"
+                 aria-invalid="false" aria-describedby="error-name">
+          <div class="field-error" id="error-name" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="field-model">
+            <label class="field-label" for="input-model">型号</label>
+            <input class="field-input" id="input-model" type="text" maxlength="60" placeholder="如：无线头戴式 · 深空灰">
+          </div>
+          <div class="field" id="field-category">
+            <label class="field-label" for="select-category">分类</label>
+            <select class="field-select" id="select-category">
+              <option value="">未分类</option>
+              <option value="数码">数码</option>
+              <option value="家电">家电</option>
+              <option value="家居">家居</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="field-merchant">
+            <label class="field-label" for="input-merchant">商家</label>
+            <input class="field-input" id="input-merchant" type="text" maxlength="60" placeholder="如：青禾数码店">
+          </div>
+          <div class="field" id="field-price">
+            <label class="field-label" for="input-price">实付金额（元）</label>
+            <input class="field-input" id="input-price" type="text" inputmode="decimal" placeholder="空白表示未知" maxlength="12"
+                   aria-invalid="false" aria-describedby="error-price">
+            <div class="field-hint">允许 0，最多两位小数</div>
+            <div class="field-error" id="error-price" role="alert" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="field" id="field-date">
+          <label class="field-label" for="input-date">购买日期</label>
+          <input class="field-input" id="input-date" type="date"
+                 aria-invalid="false" aria-describedby="error-date">
+          <div class="field-hint">空白表示未知；禁止未来日期</div>
+          <div class="field-error" id="error-date" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="field" id="field-quote">
+          <label class="field-label" for="textarea-quote">商家承诺</label>
+          <textarea class="field-input" id="textarea-quote" rows="2" maxlength="500" placeholder="如：本店提供 12 个月保修，请保留购买凭证。" style="resize:vertical;min-height:60px;"></textarea>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" id="btn-cancel2" type="button">取消</button>
+        <button class="btn btn-primary" id="btn-save" type="button">
+          <span id="save-label">保存</span>
+          <span id="save-spinner" class="spinner is-hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 确认退出对话框（居中覆盖弹窗，不套用全屏样式） ===== -->
+  <div class="scrim is-hidden" id="confirm-scrim" aria-hidden="true" inert
+       role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="dialog" style="max-width:360px;">
+      <div class="dialog-header">
+        <span class="dialog-title" id="confirm-title">放弃已填写的内容？</span>
+        <button class="dialog-close" id="confirm-close-x" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="confirm-body">
+        <p class="confirm-text">离开后将丢失当前输入，无法恢复。</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" id="confirm-cancel" type="button">继续填写</button>
+        <button class="btn btn-orange" id="confirm-discard" type="button">放弃</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 保存成功状态（居中覆盖弹窗） ===== -->
+  <div class="scrim is-hidden" id="success-scrim" aria-hidden="true" inert
+       role="dialog" aria-modal="true" aria-labelledby="success-title">
+    <div class="dialog" style="max-width:420px;">
+      <div class="dialog-header">
+        <span class="dialog-title" id="success-title">模拟添加成功</span>
+        <button class="dialog-close" id="success-close-x" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="success-body">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <p class="success-text" id="success-item-name">本原型没有保存数据。</p>
+
+        <!-- 模拟详情预览 -->
+        <div class="sim-detail is-hidden" id="sim-detail">
+          <p class="sim-detail-name" id="sim-name"></p>
+          <div class="sim-detail-row"><span>分类</span><span id="sim-category"></span></div>
+          <div class="sim-detail-row"><span>商家</span><span id="sim-merchant"></span></div>
+          <div class="sim-detail-row"><span>实付金额</span><span id="sim-price"></span></div>
+          <div class="sim-detail-row"><span>购买日期</span><span id="sim-date"></span></div>
+          <div class="sim-detail-row"><span>商家承诺</span><span id="sim-quote"></span></div>
+          <div class="sim-detail-status">待补充</div>
+          <p class="sim-detail-empty">演示数据 · 手动录入，未核对。凭证与时间线将在保存后逐步补充。</p>
+        </div>
+
+        <button class="btn btn-primary" id="btn-success-view" type="button" style="width:100%;margin-top:8px;">查看模拟详情</button>
+        <button class="btn btn-secondary" id="btn-success-close" type="button" style="width:100%;margin-top:8px;">返回列表</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+
+  // 用 classList 控制显隐，避免 [hidden] 被 CSS display 覆盖
+  const show = (el) => {
+    el.classList.remove('is-hidden');
+    el.removeAttribute('inert');
+    el.setAttribute('aria-hidden', 'false');
+  };
+  const hide = (el) => {
+    el.classList.add('is-hidden');
+    el.setAttribute('inert', '');
+    el.setAttribute('aria-hidden', 'true');
+  };
+
+  // 状态
+  let draft = { name: '', model: '', category: '', merchant: '', price: '', date: '', quote: '' };
+  let initialDraft = { name: '', model: '', category: '', merchant: '', price: '', date: '', quote: '' };
+  let isDirty = false;
+  let isSaving = false;
+  let demoOutcome = null; // null | 'success' | 'fail'
+  let savedItem = null;
+  let saveTimer = null;
+  let focusTimers = [];
+
+  // 焦点恢复目标
+  let triggerElement = null;
+  let confirmFocusElement = null; // 打开确认前的焦点
+
+  // DOM
+  const workspaceBackground = $('workspace-background');
+  const scrim = $('dialog-scrim');
+  const confirmScrim = $('confirm-scrim');
+  const successScrim = $('success-scrim');
+  const inputName = $('input-name');
+  const inputModel = $('input-model');
+  const selectCategory = $('select-category');
+  const inputMerchant = $('input-merchant');
+  const inputPrice = $('input-price');
+  const inputDate = $('input-date');
+  const textareaQuote = $('textarea-quote');
+  const btnSave = $('btn-save');
+  const btnMobileSave = $('btn-mobile-save');
+  const saveLabel = $('save-label');
+  const saveSpinner = $('save-spinner');
+  const toastError = $('toast-error');
+  const toastErrorText = $('toast-error-text');
+  const prototypeNotice = $('prototype-notice');
+  const demoControls = $('demo-controls');
+  const demoSuccessBtn = $('demo-success');
+  const demoFailBtn = $('demo-fail');
+  const simDetail = $('sim-detail');
+  const successItemName = $('success-item-name');
+
+  // 设置字段 aria-invalid
+  function setFieldInvalid(id, invalid) {
+    const el = $(id);
+    if (el) el.setAttribute('aria-invalid', String(invalid));
+  }
+
+  // 检查元素自身或其祖先是否包含 inert
+  function hasInertAncestor(el) {
+    let node = el;
+    while (node) {
+      if (node.hasAttribute && node.hasAttribute('inert')) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  // 统一管理延迟聚焦：关闭时取消，执行前检查目标仍显示且无 inert 祖先
+  function scheduleFocus(el, delay) {
+    const timer = setTimeout(() => {
+      focusTimers = focusTimers.filter((t) => t !== timer);
+      if (
+        el &&
+        document.contains(el) &&
+        !hasInertAncestor(el) &&
+        el.offsetWidth > 0 &&
+        el.offsetHeight > 0
+      ) {
+        el.focus();
+      }
+    }, delay);
+    focusTimers.push(timer);
+  }
+
+  function clearFocusTimers() {
+    focusTimers.forEach((t) => clearTimeout(t));
+    focusTimers = [];
+  }
+
+  // 打开对话框
+  function openForm() {
+    // 取消任何未完成的保存回调（原型专用延迟计时器）
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
+
+    triggerElement = document.activeElement;
+    demoOutcome = null;
+    isSaving = false;
+    isDirty = false;
+    savedItem = null;
+
+    draft = { name: '', model: '', category: '', merchant: '', price: '', date: '', quote: '' };
+    initialDraft = { name: '', model: '', category: '', merchant: '', price: '', date: '', quote: '' };
+
+    inputName.value = '';
+    inputModel.value = '';
+    selectCategory.value = '';
+    inputMerchant.value = '';
+    inputPrice.value = '';
+    inputDate.value = '';
+    textareaQuote.value = '';
+
+    clearErrors();
+    setFieldInvalid('input-name', false);
+    setFieldInvalid('input-price', false);
+    setFieldInvalid('input-date', false);
+    hide(toastError);
+    hide(simDetail);
+    btnSave.disabled = false;
+    btnMobileSave.disabled = false;
+    saveLabel.textContent = '保存';
+    hide(saveSpinner);
+    show(prototypeNotice);
+    show(demoControls);
+    // 重置演示控制按钮样式
+    demoSuccessBtn.style.background = 'var(--yj-bg)';
+    demoFailBtn.style.background = 'var(--yj-bg)';
+    demoSuccessBtn.disabled = false;
+    demoFailBtn.disabled = false;
+
+    // 背景内容容器设为 inert（不含弹窗）
+    workspaceBackground.setAttribute('inert', '');
+    show(scrim);
+    // 初始焦点进入名称（弹窗已显示，直接聚焦）
+    scheduleFocus(inputName, 50);
+  }
+
+  $('open-add').addEventListener('click', openForm);
+
+  // 关闭（取消）：保存中不能退出
+  function closeForm() {
+    if (isSaving) return;
+    if (isDirty) {
+      openConfirm();
+    } else {
+      hideForm();
+    }
+  }
+
+  function hideForm() {
+    // 取消任何未完成的保存回调（原型专用延迟计时器）
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
+    clearFocusTimers();
+    isSaving = false;
+    hide(scrim);
+    hide(confirmScrim);
+    hide(successScrim);
+    // 恢复背景可用
+    workspaceBackground.removeAttribute('inert');
+    if (triggerElement) {
+      triggerElement.focus();
+      triggerElement = null;
+    }
+  }
+
+  $('btn-cancel').addEventListener('click', closeForm);
+  $('btn-cancel2').addEventListener('click', closeForm);
+  $('btn-mobile-back').addEventListener('click', closeForm);
+
+  // Esc 关闭：保存中不响应
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || isSaving) return;
+    if (!confirmScrim.classList.contains('is-hidden')) {
+      closeConfirm();
+    } else if (!successScrim.classList.contains('is-hidden')) {
+      // 成功状态不响应 Esc，必须显式操作
+    } else if (!scrim.classList.contains('is-hidden')) {
+      closeForm();
+    }
+  });
+
+  // ===== 确认退出 =====
+  function openConfirm() {
+    confirmFocusElement = document.activeElement;
+    // 主表单设为 inert（背景已保持 inert）；确认框无 inert 祖先
+    scrim.setAttribute('inert', '');
+    show(confirmScrim);
+    // 焦点进入"继续填写"
+    scheduleFocus($('confirm-cancel'), 50);
+  }
+
+  function closeConfirm() {
+    hide(confirmScrim);
+    // 解除主表单 inert，背景保持 inert
+    scrim.removeAttribute('inert');
+    if (confirmFocusElement) {
+      confirmFocusElement.focus();
+      confirmFocusElement = null;
+    }
+  }
+
+  $('confirm-cancel').addEventListener('click', closeConfirm);
+  $('confirm-close-x').addEventListener('click', closeConfirm);
+
+  $('confirm-discard').addEventListener('click', () => {
+    hide(confirmScrim);
+    isDirty = false;
+    hideForm();
+  });
+
+  // 元素是否可见（过滤 disabled、CSS 隐藏、inert 祖先）
+  function isFocusable(el) {
+    if (el.disabled) return false;
+    if (hasInertAncestor(el)) return false;
+    const style = window.getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
+    if (!el.offsetParent && !el.closest('.dialog')) return false;
+    return el.offsetWidth > 0 && el.offsetHeight > 0;
+  }
+
+  // 焦点限制：Tab 不离开当前打开的浮层
+  function trapFocus(container) {
+    return function(e) {
+      if (e.key !== 'Tab') return;
+      const candidates = container.querySelectorAll('button,input,textarea,select,[tabindex]:not([tabindex="-1"])');
+      const focusables = Array.prototype.filter.call(candidates, isFocusable);
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+  }
+
+  scrim.addEventListener('keydown', trapFocus(scrim));
+  confirmScrim.addEventListener('keydown', trapFocus(confirmScrim));
+  successScrim.addEventListener('keydown', trapFocus(successScrim));
+
+  // 遮罩点击关闭（仅主表单）
+  scrim.addEventListener('click', (e) => {
+    if (e.target === scrim && !isSaving) {
+      closeForm();
+    }
+  });
+
+  // 成功状态关闭
+  $('success-close-x').addEventListener('click', hideForm);
+  $('btn-success-close').addEventListener('click', hideForm);
+
+  // ===== 草稿追踪：与初始值比较 =====
+  function updateDraft(field, value) {
+    draft[field] = value;
+    isDirty = JSON.stringify(draft) !== JSON.stringify(initialDraft);
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.field-error').forEach((el) => {
+      el.textContent = '';
+      el.classList.add('is-hidden');
+    });
+    document.querySelectorAll('.field-input, .field-select').forEach((el) => el.classList.remove('field-input--error'));
+  }
+
+  function showError(fieldId, message) {
+    const errEl = $(fieldId);
+    if (errEl) {
+      errEl.textContent = message;
+      errEl.classList.remove('is-hidden');
+      const input = errEl.closest('.field').querySelector('.field-input, .field-select');
+      if (input) input.classList.add('field-input--error');
+    }
+  }
+
+  function validate() {
+    clearErrors();
+    setFieldInvalid('input-name', false);
+    setFieldInvalid('input-price', false);
+    setFieldInvalid('input-date', false);
+    let valid = true;
+    const name = inputName.value.trim();
+    if (!name) {
+      showError('error-name', '请输入物品名称');
+      setFieldInvalid('input-name', true);
+      valid = false;
+    } else if (name.length > 60) {
+      showError('error-name', '名称不超过 60 个字符');
+      setFieldInvalid('input-name', true);
+      valid = false;
+    }
+
+    const price = inputPrice.value.trim();
+    if (price !== '') {
+      const num = Number(price);
+      if (isNaN(num) || num < 0) {
+        showError('error-price', '金额不能为负数');
+        setFieldInvalid('input-price', true);
+        valid = false;
+      } else if (!/^\d+(\.\d{1,2})?$/.test(price)) {
+        showError('error-price', '最多两位小数');
+        setFieldInvalid('input-price', true);
+        valid = false;
+      } else if (num > 999999.99) {
+        showError('error-price', '金额超出上限（999,999.99 元）');
+        setFieldInvalid('input-price', true);
+        valid = false;
+      }
+    }
+
+    const date = inputDate.value;
+    if (date) {
+      // 本地日期比较，避免 UTC 把今天判为未来
+      const today = new Date();
+      const todayLocal = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const inputDateObj = new Date(date + 'T00:00:00');
+      if (isNaN(inputDateObj.getTime()) || inputDateObj > todayLocal) {
+        showError('error-date', '购买日期不能是未来日期');
+        setFieldInvalid('input-date', true);
+        valid = false;
+      }
+    }
+
+    if (!valid) {
+      const firstError = document.querySelector('.field-error:not(.is-hidden)');
+      if (firstError) {
+        const input = firstError.closest('.field').querySelector('.field-input, .field-select');
+        if (input) input.focus();
+      }
+    }
+    return valid;
+  }
+
+  // 输入监听
+  const inputs = [inputName, inputModel, selectCategory, inputMerchant, inputPrice, inputDate, textareaQuote];
+  const fieldMap = {
+    'input-name': 'name',
+    'input-model': 'model',
+    'select-category': 'category',
+    'input-merchant': 'merchant',
+    'input-price': 'price',
+    'input-date': 'date',
+    'textarea-quote': 'quote',
+  };
+
+  inputs.forEach((input) => {
+    input.addEventListener('input', () => {
+      const field = fieldMap[input.id];
+      if (field) updateDraft(field, input.value);
+      // 实时清除对应字段错误
+      const errId = 'error-' + input.id.replace('input-', '').replace('textarea-', '').replace('select-', '');
+      const errEl = $(errId);
+      if (errEl && !errEl.classList.contains('is-hidden')) {
+        errEl.classList.add('is-hidden');
+        input.classList.remove('field-input--error');
+        const ariaKey = 'aria-invalid';
+        if (input.hasAttribute(ariaKey)) input.setAttribute(ariaKey, 'false');
+      }
+    });
+  });
+
+  // 演示控制
+  $('demo-success').addEventListener('click', () => {
+    demoOutcome = 'success';
+    demoSuccessBtn.style.background = 'var(--yj-selected)';
+    demoFailBtn.style.background = 'var(--yj-bg)';
+  });
+  $('demo-fail').addEventListener('click', () => {
+    demoOutcome = 'fail';
+    demoFailBtn.style.background = 'var(--yj-orange-fill)';
+    demoSuccessBtn.style.background = 'var(--yj-bg)';
+  });
+
+  // 保存：捕获已校验的草稿快照，锁定表单编辑和演示结果选择
+  // 本期采用「保存中不能退出」：禁用全部表单字段、演示控制、关闭/返回/取消
+  function performSave() {
+    if (isSaving) return;
+    if (!validate()) return;
+
+    // 决定演示结果：用户未选择时默认成功
+    const outcome = demoOutcome || 'success';
+
+    // 锁定状态
+    isSaving = true;
+    btnSave.disabled = true;
+    btnMobileSave.disabled = true;
+    demoSuccessBtn.disabled = true;
+    demoFailBtn.disabled = true;
+    saveLabel.textContent = '保存中';
+    hide(saveSpinner);
+
+    // 禁用全部表单字段
+    inputs.forEach((input) => { input.disabled = true; });
+    selectCategory.disabled = true;
+
+    // 禁用关闭/返回/取消
+    $('btn-cancel').disabled = true;
+    $('btn-cancel2').disabled = true;
+    $('btn-mobile-back').disabled = true;
+    $('confirm-close-x').disabled = true;
+    $('success-close-x').disabled = true;
+    $('btn-success-close').disabled = true;
+
+    // 捕获草稿快照（保存后读取此快照，不读随后被修改的输入）
+    const snapshot = {
+      name: inputName.value.trim(),
+      model: inputModel.value,
+      category: selectCategory.value,
+      merchant: inputMerchant.value,
+      price: inputPrice.value,
+      date: inputDate.value,
+      quote: textareaQuote.value,
+    };
+
+    // 模拟保存延迟（原型专用，正式保存不引入人为延迟）
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      isSaving = false;
+
+      // 恢复字段和操作
+      inputs.forEach((input) => { input.disabled = false; });
+      selectCategory.disabled = false;
+      btnSave.disabled = false;
+      btnMobileSave.disabled = false;
+      demoSuccessBtn.disabled = false;
+      demoFailBtn.disabled = false;
+      $('btn-cancel').disabled = false;
+      $('btn-cancel2').disabled = false;
+      $('btn-mobile-back').disabled = false;
+      $('confirm-close-x').disabled = false;
+      $('success-close-x').disabled = false;
+      $('btn-success-close').disabled = false;
+
+      if (outcome === 'fail') {
+        toastErrorText.textContent = '模拟保存失败，请重试。';
+        show(toastError);
+        saveLabel.textContent = '保存';
+        // 保留草稿，用户可重试
+      } else {
+        // 成功：使用快照构造模拟数据；只显示成功弹窗，不允许退出确认同时存在
+        hide(confirmScrim);
+        savedItem = {
+          name: snapshot.name || '新物品',
+          category: snapshot.category || '未分类',
+          merchant: snapshot.merchant.trim() || '—',
+          price: snapshot.price.trim() ? ('¥' + Number(snapshot.price.trim()).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) : '待补充',
+          date: snapshot.date ? snapshot.date.replace(/(\d{4})-(\d{2})-(\d{2})/, '$1 年 $2 月 $3 日') : '待补充',
+          quote: snapshot.quote.trim() || '—',
+        };
+
+        hide(scrim);
+        show(successScrim);
+        successItemName.textContent = '已生成「' + savedItem.name + '」的模拟记录，本原型没有保存数据。';
+        isDirty = false;
+
+        // 聚焦成功状态中的第一个按钮
+        scheduleFocus($('btn-success-view'), 50);
+      }
+    }, 1200);
+  }
+
+  btnSave.addEventListener('click', performSave);
+  btnMobileSave.addEventListener('click', performSave);
+
+  // 查看模拟详情
+  $('btn-success-view').addEventListener('click', () => {
+    if (savedItem) {
+      $('sim-name').textContent = savedItem.name;
+      $('sim-category').textContent = savedItem.category;
+      $('sim-merchant').textContent = savedItem.merchant;
+      $('sim-price').textContent = savedItem.price;
+      $('sim-date').textContent = savedItem.date;
+      $('sim-quote').textContent = savedItem.quote;
+      show(simDetail);
+    }
+  });
+})();
+</script>
+</body>
+</html>

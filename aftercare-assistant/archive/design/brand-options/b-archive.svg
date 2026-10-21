@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">售后有据 · 归档</title>
+  <desc id="desc">蓝色圆角方形中的两层资料与开放档案盒，表达将散落的凭证收在一起。</desc>
+  <rect width="1024" height="1024" rx="230" fill="#0071e3"/>
+  <rect x="352" y="230" width="320" height="62" rx="31" fill="#fff"/>
+  <rect x="286" y="330" width="452" height="62" rx="31" fill="#fff"/>
+  <path d="M212 432h600v300c0 31-25 56-56 56H268c-31 0-56-25-56-56V432Z" fill="#fff"/>
+  <rect x="400" y="546" width="224" height="68" rx="34" fill="#0071e3"/>
+</svg>

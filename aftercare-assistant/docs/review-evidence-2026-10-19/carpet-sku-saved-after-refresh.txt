@@ -1,0 +1,66 @@
+- complementary:
+  - generic: 售后有据
+  - generic: 资料库
+  - navigation "资料库导航":
+    - button "全部物品 1":
+      - generic: 全部物品
+      - generic: "1"
+    - button "待补充 0":
+      - generic: 待补充
+      - generic: "0"
+    - button "OCR 设置":
+      - generic: OCR 设置
+    - button "提醒（即将推出）" [disabled]:
+      - generic: 提醒
+  - paragraph: 提醒功能即将推出
+  - generic: 我
+  - generic: 个人空间
+  - generic: 服务端存储
+- main:
+  - heading "物品" [level=1]
+  - generic: 1 件
+  - searchbox "搜索物品"
+  - button "添加物品":
+    - generic: 添加
+  - group "按核对状态筛选":
+    - button "全部" [pressed]
+    - button "待补充"
+    - button "已核对"
+  - generic: 按购买日期排序
+  - generic: 最近购买
+  - generic: 1 件
+  - button "布迪思地毯客厅新款 2024轻奢高级沙发地垫免洗可擦可定制 繁星【... 布迪思地毯官方旗舰店 · 2025.05 已核对":
+    - generic: 布迪思地毯客厅新款 2024轻奢高级沙发地垫免洗可擦可定制 繁星【...
+    - generic: 布迪思地毯官方旗舰店 · 2025.05
+    - generic: 已核对
+  - article:
+    - generic: 家居
+    - button "核对信息":
+    - button "编辑信息":
+    - button "导出材料":
+    - heading "布迪思地毯客厅新款 2024轻奢高级沙发地垫免洗可擦可定制 繁星【..." [level=2]
+    - paragraph: 繁星【升级防水】，140*200CM【适合小客厅】
+    - generic: 已核对
+    - tablist "物品详情":
+      - tab "概览" [selected]
+      - tab "凭证 1"
+      - tab "时间线"
+    - tabpanel "概览":
+      - term: 购买日期
+      - definition: 2025 年 5 月 30 日
+      - term: 实付金额
+      - definition: ¥20.41
+      - term: 商家
+      - definition: 布迪思地毯官方旗舰店
+      - term: 保修到期日
+      - definition: 待补充
+      - heading "商家承诺" [level=3]
+      - button "查看承诺原文（即将推出）" [disabled]:
+        - text: 查看原文
+      - blockquote:
+        - text: 无理由退货政策 7天价保 免费上门退换 7天价保 在下单后7天内，商品出现降价可享受价保服务（商品在消费者下单后因参与百...
+        - generic: 布迪思地毯官方旗舰店 · 手动录入
+      - paragraph: 手动录入的信息，不代表凭证核验结果。
+- contentinfo:
+  - generic: 资料保存在服务端。
+  - generic: 提醒功能即将推出。

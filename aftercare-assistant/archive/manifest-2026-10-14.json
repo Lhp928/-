@@ -1,0 +1,235 @@
+{
+  "date": "2026-10-14",
+  "operation": "archive",
+  "files": [
+    {
+      "oldPath": "docs/test_round1_report.md",
+      "newPath": "aftercare-assistant/archive/project-docs/test_round1_report.md",
+      "sizeBytes": 10240,
+      "sha256": "725df6996d2738221637028103ec12f907c4eef8f093aefeb13c6c8c9d2426a2"
+    },
+    {
+      "oldPath": "docs/migration_plan.md",
+      "newPath": "aftercare-assistant/archive/project-docs/migration_plan.md",
+      "sizeBytes": 8319,
+      "sha256": "cb25326418635221db399f150a8945a04fe09894143aacdb4b6dd975917da49e"
+    },
+    {
+      "oldPath": "docs/integration_issues.md",
+      "newPath": "aftercare-assistant/archive/project-docs/integration_issues.md",
+      "sizeBytes": 5488,
+      "sha256": "991eb0e5a8117227680bc8c1c7dc461e26258a0c40d20f25882b2b65ed2d119a"
+    },
+    {
+      "oldPath": "docs/frontend_backend_integration.md",
+      "newPath": "aftercare-assistant/archive/project-docs/frontend_backend_integration.md",
+      "sizeBytes": 20582,
+      "sha256": "82b268885699787d794ec4172c96b4d48e98e0f8429718ba20830ca9f4d45cf5"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/apple-prototype.html",
+      "newPath": "aftercare-assistant/archive/design/apple-prototype.html",
+      "sizeBytes": 134207,
+      "sha256": "1a63784890989d733a15acd58b1c5d9ff515461bfbe53a9cd5ba5c5620dba857"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/fe-002-create-item.html",
+      "newPath": "aftercare-assistant/archive/design/fe-002-create-item.html",
+      "sizeBytes": 42517,
+      "sha256": "2fe60aa442326797e2b5187ba0b9368fe1747b4e96bd988a2f47efa65555c605"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/README.md",
+      "newPath": "aftercare-assistant/archive/design/README.md",
+      "sizeBytes": 2464,
+      "sha256": "2864d30eb629dec21a2df1611b231b9cdaae45d7f5e8040a4424b63e4f527960"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options/a-evidence-mono.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options/a-evidence-mono.svg",
+      "sizeBytes": 568,
+      "sha256": "b22dae6f15a2561c5ed8eb8b98a302714e4b2749fd104247eafc61af84eb3cb7"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options/a-evidence.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options/a-evidence.svg",
+      "sizeBytes": 711,
+      "sha256": "74043665f8deec1daebfee9a13eda86bd441ed27cebe5e713c5e7efca5c74ea3"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options/b-archive-mono.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options/b-archive-mono.svg",
+      "sizeBytes": 547,
+      "sha256": "40cfc9b65c45f2202b20fcdfede5198f34be2ac45470a449d8e19d727ee145ff"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options/b-archive.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options/b-archive.svg",
+      "sizeBytes": 655,
+      "sha256": "71737472ec0dac7e782430634363d1f0239b5acb1908db148fde29d4857161af"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options/c-receipt-mono.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options/c-receipt-mono.svg",
+      "sizeBytes": 745,
+      "sha256": "bc545c817ddf48d6025726cfd5f316d22a44f96e3799ec24d2cf0688a5d3605b"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options/c-receipt.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options/c-receipt.svg",
+      "sizeBytes": 695,
+      "sha256": "282a3e008646e06cf26d266f5fa212d3a1ba8a1ce3b1392600d0e1d4cd25a543"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options/index.html",
+      "newPath": "aftercare-assistant/archive/design/brand-options/index.html",
+      "sizeBytes": 13702,
+      "sha256": "57ec10113793a7bd2d13a97ad6e6cce7a02ca94f75e2266bc73dd13a2d643dff"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options/preview.png",
+      "newPath": "aftercare-assistant/archive/design/brand-options/preview.png",
+      "sizeBytes": 101563,
+      "sha256": "855ace7aec5bd1d1b127b089830fe38acdf66bc50ad4ccbaa0934100bec6ac1b"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options-round2/a-ju-seal-dark.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options-round2/a-ju-seal-dark.svg",
+      "sizeBytes": 743,
+      "sha256": "1be9c2e9b4af3484e625ea230d5c980da75f00849f72ff225690a8f66517d729"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options-round2/a-ju-seal.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options-round2/a-ju-seal.svg",
+      "sizeBytes": 743,
+      "sha256": "489dfe006f603cb265b0bcf5dff7c321f1899256a602dcac7eb4fecdfc34b43c"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options-round2/applied-brand.png",
+      "newPath": "aftercare-assistant/archive/design/brand-options-round2/applied-brand.png",
+      "sizeBytes": 10308,
+      "sha256": "de4e38ec1e1be5955c2c87c2fe669d40023e148dcfd5d7001693c55fe798f8d1"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options-round2/b-fold-trace-dark.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options-round2/b-fold-trace-dark.svg",
+      "sizeBytes": 528,
+      "sha256": "d53fb6ceee434559119714d90e71d7156f5ab746bab26176adc2d165246ba0b5"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options-round2/b-fold-trace.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options-round2/b-fold-trace.svg",
+      "sizeBytes": 528,
+      "sha256": "9ff635cd3e8560a193679240e1e45a5ba79165334cacd042f60b1b287718f775"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options-round2/c-proof-mark-dark.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options-round2/c-proof-mark-dark.svg",
+      "sizeBytes": 485,
+      "sha256": "be8a74cdf1ac92672e01342986d0132e47f2bfa667bfbcec80e82d5f19d13f2c"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options-round2/c-proof-mark.svg",
+      "newPath": "aftercare-assistant/archive/design/brand-options-round2/c-proof-mark.svg",
+      "sizeBytes": 485,
+      "sha256": "f941fd4f42aaeb576acfab02d145950dbf3496df07c58931a521bd17ccf1fa6b"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options-round2/index.html",
+      "newPath": "aftercare-assistant/archive/design/brand-options-round2/index.html",
+      "sizeBytes": 8137,
+      "sha256": "69644a5214f08fb64c7b2f38a860b43af336ca8f627c1bd0e4d40e487cae4c8c"
+    },
+    {
+      "oldPath": "aftercare-assistant/design/brand-options-round2/preview.png",
+      "newPath": "aftercare-assistant/archive/design/brand-options-round2/preview.png",
+      "sizeBytes": 82588,
+      "sha256": "6cff870d770b2d5306faed442b37f260af0fa5944f59114b4a3fa2dcd6fac322"
+    },
+    {
+      "oldPath": "aftercare-assistant/deliverables/售后有据前端功能说明与使用指南.docx",
+      "newPath": "aftercare-assistant/archive/legacy-guides/售后有据前端功能说明与使用指南.docx",
+      "sizeBytes": 151298,
+      "sha256": "28ed1faeb1e1b600b93768b18087d0c2b4c3f81956cb6ab00b5b3b08715a06bd"
+    },
+    {
+      "oldPath": "截图/3e0aa990-1b9a-4928-abfc-7829ecf914f7.png",
+      "newPath": "aftercare-assistant/archive/reference-screenshots/3e0aa990-1b9a-4928-abfc-7829ecf914f7.png",
+      "sizeBytes": 344554,
+      "sha256": "014c725e8414511fd72a34e165af70586ea92c8d33e61a8f882c86c66e630037"
+    },
+    {
+      "oldPath": "截图/5e24b621-d5e1-4623-af2b-42c17f028d84.png",
+      "newPath": "aftercare-assistant/archive/reference-screenshots/5e24b621-d5e1-4623-af2b-42c17f028d84.png",
+      "sizeBytes": 393415,
+      "sha256": "bb10bd34ae0afa8beb69e18ac6d905e2c7fba4a4ce8b8e63b533a6868f8bd2db"
+    },
+    {
+      "oldPath": "截图/8304dcc8-497f-4858-8bc2-9fb5573ebb10.png",
+      "newPath": "aftercare-assistant/archive/reference-screenshots/8304dcc8-497f-4858-8bc2-9fb5573ebb10.png",
+      "sizeBytes": 404470,
+      "sha256": "7b3a0d4f34daa1f6883981a95d459b80d136dc89e5c3873e8f75e19f70f23a4a"
+    },
+    {
+      "oldPath": "截图/967cb8a1-cd03-4948-bf42-a627d86d9878.png",
+      "newPath": "aftercare-assistant/archive/reference-screenshots/967cb8a1-cd03-4948-bf42-a627d86d9878.png",
+      "sizeBytes": 14663,
+      "sha256": "c49f97ded6d710989c7fcb174e70d5fead2c3eff76774470a66adc724a8a61f2"
+    },
+    {
+      "oldPath": "截图/a9215ef3-6c89-4aea-9c54-9bfb012e48d6.png",
+      "newPath": "aftercare-assistant/archive/reference-screenshots/a9215ef3-6c89-4aea-9c54-9bfb012e48d6.png",
+      "sizeBytes": 415658,
+      "sha256": "f8327593abe0fed4abafca315ed325f6cca28ed33c6b7f78d1a17de5aa598f33"
+    },
+    {
+      "oldPath": "截图/c893785f-a266-4372-9efe-17ca8dbfad47.png",
+      "newPath": "aftercare-assistant/archive/reference-screenshots/c893785f-a266-4372-9efe-17ca8dbfad47.png",
+      "sizeBytes": 86494,
+      "sha256": "f6d33ee0995d985b63d8e6516a6f2d74c5916d95100458686a1a5df701f367c5"
+    },
+    {
+      "oldPath": "截图/f4c69a13-be73-477a-ae92-ef437f9ab73a.png",
+      "newPath": "aftercare-assistant/archive/reference-screenshots/f4c69a13-be73-477a-ae92-ef437f9ab73a.png",
+      "sizeBytes": 375519,
+      "sha256": "3e59c2fb7a8e1a88efb3151dc1bcf81479547b63fe980ecbc93c2eab03588d05"
+    },
+    {
+      "oldPath": "aftercare-assistant/docs/fe-002-design.md",
+      "newPath": "aftercare-assistant/archive/frontend-docs/fe-002-design.md",
+      "sizeBytes": 26397,
+      "sha256": "151e54d5547696620583ecc05c555d29063d642c1b8164528ff05e1c7468b92b"
+    },
+    {
+      "oldPath": "aftercare-assistant/docs/fe-003-review.md",
+      "newPath": "aftercare-assistant/archive/frontend-docs/fe-003-review.md",
+      "sizeBytes": 2157,
+      "sha256": "65a1ae55319ebd253d4df06b55e5d6b740f9b3b5c98ac63965ea4f3223c2a8e5"
+    },
+    {
+      "oldPath": "aftercare-assistant/docs/fe-004-handoff.md",
+      "newPath": "aftercare-assistant/archive/frontend-docs/fe-004-handoff.md",
+      "sizeBytes": 19877,
+      "sha256": "3678222fe6ac70b67bf55b744e98e141aefa352e870aacc17f2fd5842f4af563"
+    },
+    {
+      "oldPath": "aftercare-assistant/docs/fe-005-006-handoff.md",
+      "newPath": "aftercare-assistant/archive/frontend-docs/fe-005-006-handoff.md",
+      "sizeBytes": 11260,
+      "sha256": "5e81536811577f7df24fb67c2e8a2415a3c31f648713609e0dcef207035e9cdc"
+    },
+    {
+      "oldPath": "aftercare-assistant/docs/fe-007-handoff.md",
+      "newPath": "aftercare-assistant/archive/frontend-docs/fe-007-handoff.md",
+      "sizeBytes": 6810,
+      "sha256": "6611cebc5523679087da32dd78b5fbcb2da7bb1b0cbf049b44b0a4b80ee77b4f"
+    },
+    {
+      "oldPath": "aftercare-assistant/docs/fe-008-integration.md",
+      "newPath": "aftercare-assistant/archive/frontend-docs/fe-008-integration.md",
+      "sizeBytes": 12101,
+      "sha256": "55f629fbe3a7efbcf5404aee45046fb31fd85f22a180a619c2ee85282c31c61a"
+    }
+  ],
+  "contentVerified": true
+}

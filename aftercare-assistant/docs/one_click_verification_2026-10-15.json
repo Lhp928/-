@@ -1,0 +1,120 @@
+{
+  "backend-bootstrap-test.json": {
+    "schema": 1,
+    "recordedDate": "2026-10-15",
+    "kind": "Observed test result summary; original installation stdout was not persisted",
+    "powershell": "Windows PowerShell 5.1",
+    "formalSelfTests": {
+      "script": "scripts/tests/test-ensure-backend.ps1",
+      "passed": 3,
+      "failed": 0,
+      "externalRequests": 0,
+      "cases": [
+        "Corrupt uv artifact checksum rejects before extraction/execution",
+        "Healthy environment adopts missing state without installation; manifest change installs and records only success; synthetic env unchanged",
+        "Installation interruption propagates and preserves prior state and synthetic env"
+      ]
+    },
+    "realIsolatedChecks": {
+      "originalDirectory": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\.runtime\\verification\\backend-bootstrap-d07bbaa42c1648bc8ca4d44991124f78\\中文 空格项目",
+      "sourceCopyExcludedPrivateEnv": true,
+      "missingVenvCreated": true,
+      "requirementsInstalled": 36,
+      "editableInstalled": true,
+      "healthAndPipCheckPassed": true,
+      "healthySecondCheckPerformedNoInstall": true,
+      "officialUvWheelSha256Verified": true,
+      "extractedProjectUvVersion": "0.12.10",
+      "isolatedDirectoryAndArtifactsRemoved": true
+    },
+    "combinedHelper": {
+      "successPipelineObjectCount": 1,
+      "fields": [
+        "PythonExe",
+        "NodeExe"
+      ],
+      "existingHealthyEnvironmentReinstalled": false
+    },
+    "privateConfiguration": {
+      "helperReadsEnv": false,
+      "helperCopiesEnvTemplate": false,
+      "helperOverwritesExistingEnv": false
+    },
+    "unexecutedBoundary": [
+      "Missing CPython runtime download: host already had compatible Python; implemented with official uv install flags but not downloaded in this run"
+    ],
+    "cleanupScope": "Only the specifically owned isolated backend bootstrap and selftest directories; current backend/.venv, prepared runtime state, other agents artifacts and private configuration retained"
+  },
+  "batch-live-test.json": {
+    "passed": true,
+    "fake_providers": true,
+    "minimal_path_without_node_python_npm": true,
+    "evidence": "C:\\Users\\admin\\AppData\\Local\\Temp\\aftercare-oneclick-batch-x8verm6p",
+    "ports_closed": true
+  },
+  "bootstrap-live-test.json": {
+    "passed": true,
+    "fake_providers": true,
+    "evidence": "C:\\Users\\admin\\AppData\\Local\\Temp\\aftercare-oneclick-bootstrap-vrky6ofg",
+    "ports_closed": true
+  },
+  "boundary-test.json": {
+    "passed": 8,
+    "failed": 0,
+    "cases": [
+      "8000 occupied preserves listener",
+      "5173 occupied preserves listener",
+      "frontend failure cleans backend actual process and ports",
+      "duplicate launcher refused"
+    ],
+    "evidence": "C:\\Users\\admin\\AppData\\Local\\Temp\\aftercare-oneclick-boundaries-_pm1fv5l"
+  },
+  "browser-action-test.json": {
+    "passed": true,
+    "browser_action_mocked": true,
+    "backend_and_frontend_real": true,
+    "fake_providers": true
+  },
+  "frontend-helper": {
+    "helper": "scripts/ensure-frontend.ps1",
+    "regression": "scripts/tests/test-ensure-frontend.ps1",
+    "powershell": "Windows PowerShell 5.1",
+    "passed": 38,
+    "failed": 0,
+    "trueInstall": {
+      "npmSource": "official Node v24.22.0 Windows ZIP",
+      "packages": 300,
+      "fixtureRoot": "C:\\Users\\admin\\AppData\\Local\\Temp\\aftercare-frontend-bootstrap-e07ae167053e4aaea2ee253903fe5b5e",
+      "node": "v24.19.0",
+      "exitCode": 0
+    },
+    "regressionFixture": "C:\\Users\\admin\\AppData\\Local\\Temp\\aftercare-frontend-helper-check-ca35658d100c4e0b9f59a1f31e50feae",
+    "previousRegressionFixture": "C:\\Users\\admin\\AppData\\Local\\Temp\\aftercare-frontend-helper-check-a85949a823f74dcc9811cd44f3e5edc3",
+    "scope": [
+      "healthy reuse without npm/download",
+      "missing or damaged package/bin repair",
+      "manifest and lock hash change triggers ci",
+      "npm stderr warning with exit zero",
+      "interrupted ci can recover without success stamp",
+      "missing Node installs private runtime from real official ZIP with mocked transport",
+      "SHA mismatch rejected before extraction"
+    ],
+    "cleanupAt": "2026-10-15T09:34:03.9848468Z"
+  },
+  "date": "2026-10-15",
+  "entry": "一键启动.bat",
+  "backend_tests": 548,
+  "frontend_offline_assertions": 638,
+  "frontend_lint": "passed",
+  "frontend_build": "passed",
+  "windows_job_tests": 6,
+  "bootstrap_entry_tests": 2,
+  "api_contract_changed": false,
+  "ai_behavior_changed": false,
+  "real_ai_called": false,
+  "docker_used": false,
+  "launcher_unittest_total": 8,
+  "launcher_unittest_result": "8 passed; 6 Windows Job + 2 CMD/PowerShell bootstrap entry",
+  "protected_files_unchanged": 11,
+  "all_test_services_stopped": true
+}

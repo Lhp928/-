@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "buycare"
+version = "0.1.0"
+description = "买后无忧：跨平台消费凭证与售后期限管理助手（第一阶段核心功能）"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+    "pillow",
+    "python-dotenv",
+    "openai",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+# 云端 OCR 使用 HTTP，不安装本地模型。
+ocr = ["httpx>=0.27"]
+# 仅保留显式选择旧本地 Paddle 适配器时的可选安装。
+paddle = ["paddleocr", "paddlepaddle"]
+# HTTP 后端（backend/app）所需
+api = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27",
+]
+
+[tool.setuptools.package-dir]
+buycare = "src/buycare"
+app = "app"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["buycare", "buycare.*", "app", "app.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+app = ["migrations/*.sql"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

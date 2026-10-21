@@ -1,0 +1,242 @@
+{
+  "status": "passed",
+  "scope": "7 actual order images; real cloud OCR and LLM; real Vue confirmation and reload; isolated FastAPI/SQLite; API-driven initial upload/extraction and browser-driven confirmation; original images and full OCR excluded from this summary",
+  "caseCount": 7,
+  "checkCount": 75,
+  "globalChecks": {
+    "sevenConfirmedCounts": true,
+    "sevenItems": true,
+    "sevenFiles": true,
+    "noUnfinishedJobs": true,
+    "noNewCloudCallsForRefreshOrPolicyReplay": true
+  },
+  "actualCloudCalls": {
+    "ocr": 7,
+    "extraction": 14
+  },
+  "cases": [
+    {
+      "case": "public-02",
+      "checks": {
+        "autoFillNineFieldsMatch": true,
+        "confirmedThenRefreshed": true,
+        "apiFieldsEqualExpected": true,
+        "sqliteFieldsEqualAPI": true,
+        "revisionAndStatus": true,
+        "oneOriginalFile": true,
+        "successfulJobAtRevision2": true,
+        "nineCandidateFieldsUnchanged": true,
+        "allReferencesFromCurrentOriginalOCR": true,
+        "noPrematureBusinessWrite": true
+      },
+      "automaticCandidates": {
+        "name": "Apple iPhone 14 Pro Max (A2896) 25...",
+        "model": "颜色：暗紫色 版本：256GB",
+        "category": "数码",
+        "merchant": "Apple产品京东自营旗舰店",
+        "priceInCents": 1072700,
+        "purchaseDate": "2022-09-11",
+        "quote": "支持15天无理由退货",
+        "duration": null,
+        "deadline": null
+      },
+      "manualChanges": {},
+      "persistedFields": {
+        "name": "Apple iPhone 14 Pro Max (A2896) 25...",
+        "model": "颜色：暗紫色 版本：256GB",
+        "category": "数码",
+        "merchant": "Apple产品京东自营旗舰店",
+        "priceInCents": 1072700,
+        "purchaseDate": "2022-09-11",
+        "quote": "支持15天无理由退货",
+        "duration": "",
+        "deadline": null
+      },
+      "warnings": [
+        "商品分类根据商品描述推断，仅为可编辑建议，请人工核对"
+      ]
+    },
+    {
+      "case": "public-03",
+      "checks": {
+        "autoFillNineFieldsMatch": true,
+        "confirmedThenRefreshed": true,
+        "apiFieldsEqualExpected": true,
+        "sqliteFieldsEqualAPI": true,
+        "revisionAndStatus": true,
+        "oneOriginalFile": true,
+        "successfulJobAtRevision2": true,
+        "nineCandidateFieldsUnchanged": true,
+        "allReferencesFromCurrentOriginalOCR": true,
+        "noPrematureBusinessWrite": true
+      },
+      "automaticCandidates": {
+        "name": "小米 米家 自动洗手机套装 智...",
+        "model": "洗手机套装",
+        "category": "家居",
+        "merchant": "小米京东自营旗舰店",
+        "priceInCents": 6900,
+        "purchaseDate": null,
+        "quote": "放心购 支持7天无理由退货",
+        "duration": "3年",
+        "deadline": null
+      },
+      "manualChanges": {},
+      "persistedFields": {
+        "name": "小米 米家 自动洗手机套装 智...",
+        "model": "洗手机套装",
+        "category": "家居",
+        "merchant": "小米京东自营旗舰店",
+        "priceInCents": 6900,
+        "purchaseDate": null,
+        "quote": "放心购 支持7天无理由退货",
+        "duration": "3年",
+        "deadline": null
+      },
+      "warnings": [
+        "商品分类根据商品描述推断，仅为可编辑建议，请人工核对"
+      ]
+    },
+    {
+      "case": "public-04",
+      "checks": {
+        "autoFillNineFieldsMatch": true,
+        "confirmedThenRefreshed": true,
+        "apiFieldsEqualExpected": true,
+        "sqliteFieldsEqualAPI": true,
+        "revisionAndStatus": true,
+        "oneOriginalFile": true,
+        "successfulJobAtRevision2": true,
+        "nineCandidateFieldsUnchanged": true,
+        "allReferencesFromCurrentOriginalOCR": true,
+        "noPrematureBusinessWrite": true
+      },
+      "automaticCandidates": {
+        "name": "SONY/索尼 INZONE H5 无线电竞游戏",
+        "model": "白,耳机架套餐",
+        "category": "数码",
+        "merchant": "SONY索尼旗舰店",
+        "priceInCents": 87400,
+        "purchaseDate": null,
+        "quote": null,
+        "duration": null,
+        "deadline": null
+      },
+      "manualChanges": {
+        "name": "SONY/索尼 INZONE H5 无线电竞游戏耳机虚拟7.1 2.4GHz高清麦克风"
+      },
+      "persistedFields": {
+        "name": "SONY/索尼 INZONE H5 无线电竞游戏耳机虚拟7.1 2.4GHz高清麦克风",
+        "model": "白,耳机架套餐",
+        "category": "数码",
+        "merchant": "SONY索尼旗舰店",
+        "priceInCents": 87400,
+        "purchaseDate": null,
+        "quote": "",
+        "duration": "",
+        "deadline": null
+      },
+      "warnings": [
+        "商品分类根据商品描述推断，仅为可编辑建议，请人工核对"
+      ]
+    },
+    {
+      "case": "public-05",
+      "checks": {
+        "autoFillNineFieldsMatch": true,
+        "confirmedThenRefreshed": true,
+        "apiFieldsEqualExpected": true,
+        "sqliteFieldsEqualAPI": true,
+        "revisionAndStatus": true,
+        "oneOriginalFile": true,
+        "successfulJobAtRevision2": true,
+        "nineCandidateFieldsUnchanged": true,
+        "allReferencesFromCurrentOriginalOCR": true,
+        "noPrematureBusinessWrite": true
+      },
+      "automaticCandidates": {
+        "name": "花仙子空气清新剂卧室家用内",
+        "model": "消臭易黑衣草*2",
+        "category": "家居",
+        "merchant": "花仙子家居旗舰店",
+        "priceInCents": 2690,
+        "purchaseDate": null,
+        "quote": "七天无理由退换\n保价险\n商品降价赔付差额",
+        "duration": null,
+        "deadline": null
+      },
+      "manualChanges": {
+        "model": "消臭易薰衣草*2"
+      },
+      "persistedFields": {
+        "name": "花仙子空气清新剂卧室家用内",
+        "model": "消臭易薰衣草*2",
+        "category": "家居",
+        "merchant": "花仙子家居旗舰店",
+        "priceInCents": 2690,
+        "purchaseDate": null,
+        "quote": "七天无理由退换\n保价险\n商品降价赔付差额",
+        "duration": "",
+        "deadline": null
+      },
+      "warnings": [
+        "商品分类根据商品描述推断，仅为可编辑建议，请人工核对"
+      ]
+    },
+    {
+      "case": "public-06",
+      "checks": {
+        "autoFillNineFieldsMatch": true,
+        "confirmedThenRefreshed": true,
+        "apiFieldsEqualExpected": true,
+        "sqliteFieldsEqualAPI": true,
+        "revisionAndStatus": true,
+        "oneOriginalFile": true,
+        "successfulJobAtRevision2": true,
+        "nineCandidateFieldsUnchanged": true,
+        "allReferencesFromCurrentOriginalOCR": true,
+        "noPrematureBusinessWrite": true
+      },
+      "automaticCandidates": {
+        "name": "360 儿童电话手表P...",
+        "model": "P2翠湖绿",
+        "category": "数码",
+        "merchant": "360智能手表京东自营旗舰店",
+        "priceInCents": null,
+        "purchaseDate": "2023-02-18",
+        "quote": "支持7天无理由退货",
+        "duration": null,
+        "deadline": null
+      },
+      "manualChanges": {},
+      "persistedFields": {
+        "name": "360 儿童电话手表P...",
+        "model": "P2翠湖绿",
+        "category": "数码",
+        "merchant": "360智能手表京东自营旗舰店",
+        "priceInCents": null,
+        "purchaseDate": "2023-02-18",
+        "quote": "支持7天无理由退货",
+        "duration": "",
+        "deadline": null
+      },
+      "warnings": [
+        "商品分类根据商品描述推断，仅为可编辑建议，请人工核对",
+        "实付款原文缺失、遮挡或与候选不一致，金额已置为未知；不会用单价或到手价代替"
+      ]
+    }
+  ],
+  "automaticRecognitionLimitations": [
+    "public-04: title crosses OCR blocks; automatic name contains first line only; full visible title manually supplied before confirmation",
+    "public-05: tiny SKU text misread 薰衣草 as 黑衣草 in OCR; manually corrected before confirmation; partial title is not reconstructed"
+  ],
+  "dataProtection": {
+    "checkedOriginalFiles": 17,
+    "envAndOriginalScreenshotsUnchanged": true,
+    "publicImagesMatchOriginalHashes": true,
+    "userOriginalImagesUnchanged": true
+  },
+  "publishedCaseCount": 5,
+  "privateCaseCount": 2,
+  "privateCaseSummary": "Two private samples passed UI and persistence checks; detailed fields and screenshots retained locally and excluded from version control."
+}

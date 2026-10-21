@@ -1,0 +1,301 @@
+{
+  "date": "2026-10-15",
+  "scope": "Project virtual environment and task-created dependency/build directories; no global runtimes, user configuration, screenshots or business data",
+  "python_version_before_cleanup": "3.11.16",
+  "installed_third_party_versions_before_cleanup": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.5"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.15.1"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.7.22"
+    },
+    {
+      "name": "click",
+      "version": "8.5.0"
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.143.0"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.13.1"
+    },
+    {
+      "name": "httptools",
+      "version": "0.9.0"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.13.1"
+    },
+    {
+      "name": "idna",
+      "version": "3.20"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1"
+    },
+    {
+      "name": "jiter",
+      "version": "0.17.0"
+    },
+    {
+      "name": "openai",
+      "version": "3.26.1"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.1"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3"
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.6.0"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.0"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.0"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0"
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1"
+    },
+    {
+      "name": "pytest-asyncio",
+      "version": "1.4.0"
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3"
+    },
+    {
+      "name": "sniffio",
+      "version": "1.3.1"
+    },
+    {
+      "name": "starlette",
+      "version": "1.7.0"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.4"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.4"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0"
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.3.0"
+    },
+    {
+      "name": "websockets",
+      "version": "17.2"
+    }
+  ],
+  "note": "Windows environment inventory for reference, not a Linux dependency lock. Install manifests and frontend package-lock remain authoritative.",
+  "cleanup_status": "completed",
+  "deletionTargets": [
+    {
+      "path": "C:\\Users\\admin\\AppData\\Local\\Temp\\aftercare-independent-review-20261014\\frontend\\dist",
+      "fileCount": 5,
+      "logicalBytes": 293891
+    },
+    {
+      "path": "C:\\Users\\admin\\AppData\\Local\\Temp\\aftercare-independent-review-20261014\\frontend\\node_modules",
+      "fileCount": 10720,
+      "logicalBytes": 185411825
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\.venv",
+      "fileCount": 4588,
+      "logicalBytes": 57972948
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\__pycache__",
+      "fileCount": 2,
+      "logicalBytes": 3432
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\api\\__pycache__",
+      "fileCount": 7,
+      "logicalBytes": 22157
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\api\\routers\\__pycache__",
+      "fileCount": 7,
+      "logicalBytes": 25912
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\application\\__pycache__",
+      "fileCount": 12,
+      "logicalBytes": 79591
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\core\\__pycache__",
+      "fileCount": 6,
+      "logicalBytes": 23329
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\integrations\\__pycache__",
+      "fileCount": 4,
+      "logicalBytes": 24370
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\jobs\\__pycache__",
+      "fileCount": 2,
+      "logicalBytes": 5766
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\modules\\__pycache__",
+      "fileCount": 1,
+      "logicalBytes": 226
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\modules\\items\\__pycache__",
+      "fileCount": 2,
+      "logicalBytes": 2902
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\repositories\\__pycache__",
+      "fileCount": 8,
+      "logicalBytes": 36891
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\app\\schemas\\__pycache__",
+      "fileCount": 9,
+      "logicalBytes": 24693
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\aftercare-assistant\\backend\\tests\\__pycache__",
+      "fileCount": 2,
+      "logicalBytes": 14568
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare.egg-info",
+      "fileCount": 5,
+      "logicalBytes": 2615
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\__pycache__",
+      "fileCount": 3,
+      "logicalBytes": 14623
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\adapters\\__pycache__",
+      "fileCount": 1,
+      "logicalBytes": 495
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\adapters\\llm\\__pycache__",
+      "fileCount": 3,
+      "logicalBytes": 21652
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\adapters\\ocr\\__pycache__",
+      "fileCount": 4,
+      "logicalBytes": 31090
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\adapters\\storage\\__pycache__",
+      "fileCount": 7,
+      "logicalBytes": 36245
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\application\\__pycache__",
+      "fileCount": 4,
+      "logicalBytes": 27571
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\modules\\__pycache__",
+      "fileCount": 1,
+      "logicalBytes": 576
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\modules\\deadlines\\__pycache__",
+      "fileCount": 4,
+      "logicalBytes": 15037
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\modules\\dossiers\\__pycache__",
+      "fileCount": 4,
+      "logicalBytes": 19247
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\modules\\evidence\\__pycache__",
+      "fileCount": 4,
+      "logicalBytes": 14972
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\modules\\extraction\\__pycache__",
+      "fileCount": 4,
+      "logicalBytes": 27175
+    },
+    {
+      "path": "C:\\Users\\admin\\Desktop\\project\\src\\buycare\\modules\\review\\__pycache__",
+      "fileCount": 4,
+      "logicalBytes": 22346
+    }
+  ],
+  "removedLogicalBytes": 244176145,
+  "protectedFilesVerified": 14
+}

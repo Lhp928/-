@@ -1,0 +1,10 @@
+# 售后有据 HTTP 后端运行依赖
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+httpx>=0.27
+pydantic>=2
+pillow
+python-dotenv
+openai
+pytest

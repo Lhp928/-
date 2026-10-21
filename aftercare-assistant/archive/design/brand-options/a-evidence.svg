@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">售后有据 · 凭据</title>
+  <desc id="desc">蓝色圆角方形中的白色票据，折角与两条信息线构成简洁的凭证标识。</desc>
+  <rect width="1024" height="1024" rx="230" fill="#0071e3"/>
+  <path d="M314 208h284l156 156v394c0 26-28 42-50 28l-64-40-64 40-64-40-64 40-64-40-64 40c-22 14-50-2-50-28V252c0-24 20-44 44-44Z" fill="#fff"/>
+  <path d="M594 204v120c0 24 20 44 44 44h120V204Z" fill="#0071e3"/>
+  <rect x="365" y="438" width="294" height="60" rx="30" fill="#0071e3"/>
+  <rect x="365" y="570" width="202" height="60" rx="30" fill="#0071e3"/>
+</svg>

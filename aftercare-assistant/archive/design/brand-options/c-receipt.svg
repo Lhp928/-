@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">售后有据 · 回执</title>
+  <desc id="desc">围绕信息记录的回环箭头，表达买完之后仍有后续、售后过程可以追踪。</desc>
+  <rect width="1024" height="1024" rx="230" fill="#0071e3"/>
+  <path d="M282 389a266 266 0 1 1 25 307" fill="none" stroke="#fff" stroke-width="80" stroke-linecap="round"/>
+  <path d="M188 389 367 282c14-8 31 2 31 18v178c0 16-17 26-31 18L188 389Z" fill="#fff"/>
+  <rect x="414" y="526" width="224" height="64" rx="32" fill="#fff"/>
+  <rect x="414" y="644" width="148" height="64" rx="32" fill="#fff"/>
+</svg>

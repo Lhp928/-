@@ -1,0 +1,118 @@
+{
+  "sample": "synthetic-Chinese-model-and-policy",
+  "databaseWrites": false,
+  "calls": {
+    "ocr": 1,
+    "extraction": 1
+  },
+  "ocrSeconds": 1.703,
+  "extractionSeconds": 3.828,
+  "checks": {
+    "sameNineFields": true,
+    "modelAndSpecifications": true,
+    "returnPolicy": true,
+    "returnConditions": true,
+    "priceProtection": true,
+    "priceConditions": true,
+    "noFabricatedWarranty": true,
+    "noFabricatedDeadline": true,
+    "pricePreserved": true,
+    "modelEvidence": true,
+    "policyEvidence": true
+  },
+  "result": {
+    "fields": {
+      "name": {
+        "value": "星辰手机",
+        "evidence": [
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "商品名称：星辰手机"
+          }
+        ]
+      },
+      "model": {
+        "value": "X1 Pro 256GB 黑色",
+        "evidence": [
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "型号/规格：X1 Pro 256GB 黑色"
+          },
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "规格：X1 Pro 256GB 黑色"
+          }
+        ]
+      },
+      "category": {
+        "value": "数码",
+        "evidence": [
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "商品名称：星辰手机"
+          }
+        ]
+      },
+      "merchant": {
+        "value": "星辰数码旗舰店",
+        "evidence": [
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "商家：星辰数码旗舰店"
+          }
+        ]
+      },
+      "priceInCents": {
+        "value": 129900,
+        "evidence": [
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "实付金额：¥1299.00"
+          }
+        ]
+      },
+      "purchaseDate": {
+        "value": "2026-10-01",
+        "evidence": [
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "下单日期：2026-10-01"
+          }
+        ]
+      },
+      "quote": {
+        "value": "商家承诺：支持7天无理由退货\n承诺条件：退货需商品完好且配件齐全\n商家承诺：30天价保\n承诺条件：价保仅限同一店铺同款同规格",
+        "evidence": [
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "商家承诺：支持7天无理由退货"
+          },
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "承诺条件：退货需商品完好且配件齐全"
+          },
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "商家承诺：30天价保"
+          },
+          {
+            "fileId": "synthetic-receipt",
+            "quote": "承诺条件：价保仅限同一店铺同款同规格"
+          }
+        ]
+      },
+      "duration": {
+        "value": null,
+        "evidence": []
+      },
+      "deadline": {
+        "value": null,
+        "evidence": []
+      }
+    },
+    "warnings": [
+      "商品分类根据商品描述推断，仅为可编辑建议，请人工核对"
+    ]
+  },
+  "status": "passed"
+}

@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-15",
+  "layout": "self-contained aftercare-assistant; backend has app, src/buycare, pyproject, requirements, all tests",
+  "backend_python": "3.11.16",
+  "backend_dependency_versions": {
+    "fastapi": "0.143.1",
+    "starlette": "1.8.0",
+    "pydantic": "2.14.1",
+    "pillow": "12.3.0",
+    "openai": "3.31.0",
+    "httpx": "0.28.1",
+    "uvicorn": "0.54.0",
+    "pytest": "9.1.1",
+    "pip": "26.2.1"
+  },
+  "backend_test_count": 548,
+  "backend_test_components": {
+    "core": 290,
+    "http": 258
+  },
+  "frontend_offline_assertions": 638,
+  "frontend_installed_packages": 300,
+  "frontend_lint": "passed",
+  "frontend_build_api_mode": "passed",
+  "unified_verify_script": "passed (548 Python, 638 frontend, lint/build)",
+  "isolated_copy_python_tests": 548,
+  "isolated_wheel_imports_and_sql": "passed; loaded from isolated site-packages with -I",
+  "real_http_fake_assertions": 18,
+  "startup_scripts": {
+    "backend": "health HTTP 200",
+    "frontend": "HTML HTTP 200",
+    "windows_powershell": "5.1 UTF-8 BOM scripts"
+  },
+  "front_source_hashes_unchanged": 92,
+  "protected_files_unchanged": 11,
+  "logical_sizes_bytes": {
+    "backend/.venv": 57793894,
+    "frontend/node_modules": 185393256,
+    "frontend/dist": 293891
+  },
+  "isolated_test_results": {
+    "all-python-tests": {
+      "returncode": 0,
+      "passed": 548,
+      "log": "all-python-tests.log",
+      "previous_run": true
+    },
+    "wheel-imports": {
+      "returncode": 0,
+      "summary": [
+        "app and buycare loaded from isolated installed wheel; bundled migrations present"
+      ]
+    },
+    "wheel-http": {
+      "http": 200
+    },
+    "real-http-live": {
+      "returncode": 0,
+      "summary": [
+        "通过 18 项，失败 0 项"
+      ]
+    },
+    "backend-start-script": {
+      "http": 200
+    },
+    "frontend-start-script": {
+      "http": 200
+    },
+    "processes_stopped": true
+  },
+  "test_evidence_directory": "C:\\Users\\admin\\AppData\\Local\\Temp\\aftercare-standalone-t46v7cma\\独立项目验收",
+  "test_processes_stopped": true,
+  "temporary_test_environment_removed": true,
+  "actual_backend_environment_preserved": true,
+  "temporary_uv_cache_removed": true,
+  "real_ai_api_called": false,
+  "docker_used": false,
+  "freeze_full_ai_version": false,
+  "remaining_ai_issues": [
+    "R21 High",
+    "O02 Medium"
+  ]
+}

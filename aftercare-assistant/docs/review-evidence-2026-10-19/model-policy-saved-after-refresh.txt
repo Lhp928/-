@@ -1,0 +1,66 @@
+- complementary:
+  - generic: 售后有据
+  - generic: 资料库
+  - navigation "资料库导航":
+    - button "全部物品 1":
+      - generic: 全部物品
+      - generic: "1"
+    - button "待补充 0":
+      - generic: 待补充
+      - generic: "0"
+    - button "OCR 设置":
+      - generic: OCR 设置
+    - button "提醒（即将推出）" [disabled]:
+      - generic: 提醒
+  - paragraph: 提醒功能即将推出
+  - generic: 我
+  - generic: 个人空间
+  - generic: 服务端存储
+- main:
+  - heading "物品" [level=1]
+  - generic: 1 件
+  - searchbox "搜索物品"
+  - button "添加物品":
+    - generic: 添加
+  - group "按核对状态筛选":
+    - button "全部" [pressed]
+    - button "待补充"
+    - button "已核对"
+  - generic: 按购买日期排序
+  - generic: 最近购买
+  - generic: 1 件
+  - button "星辰手机 星辰数码旗舰店 · 2026.10 已核对":
+    - generic: 星辰手机
+    - generic: 星辰数码旗舰店 · 2026.10
+    - generic: 已核对
+  - article:
+    - generic: 数码
+    - button "核对信息":
+    - button "编辑信息":
+    - button "导出材料":
+    - heading "星辰手机" [level=2]
+    - paragraph: X1 Pro 256GB 黑色（人工核对）
+    - generic: 已核对
+    - tablist "物品详情":
+      - tab "概览" [selected]
+      - tab "凭证 1"
+      - tab "时间线"
+    - tabpanel "概览":
+      - term: 购买日期
+      - definition: 2026 年 10 月 1 日
+      - term: 实付金额
+      - definition: ¥1,299.00
+      - term: 商家
+      - definition: 星辰数码旗舰店
+      - term: 保修到期日
+      - definition: 待补充
+      - heading "商家承诺" [level=3]
+      - button "查看承诺原文（即将推出）" [disabled]:
+        - text: 查看原文
+      - blockquote:
+        - text: 商家承诺：支持7天无理由退货 承诺条件：退货需商品完好且配件齐全 商家承诺：30天价保 承诺条件：价保仅限同一店铺同款同规格
+        - generic: 星辰数码旗舰店 · 手动录入
+      - paragraph: 手动录入的信息，不代表凭证核验结果。
+- contentinfo:
+  - generic: 资料保存在服务端。
+  - generic: 提醒功能即将推出。

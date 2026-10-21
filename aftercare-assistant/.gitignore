@@ -1,0 +1,65 @@
+﻿# 依赖和构建产物
+node_modules/
+dist/
+dist-ssr/
+.venv/
+venv/
+*.egg-info/
+build/
+
+# 密钥和本机配置，保留示例
+.env
+.env.*
+*.env
+*.local
+!.env.example
+!*.env.example
+
+# 运行环境、数据库及用户原件
+.runtime/
+/backend/var/
+/backend/data/
+/var/
+/data/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-journal
+/archive/reference-screenshots/
+
+# 私人订单验收原始记录仅本机保留；公开摘要使用 verification-public.json
+/docs/private-review/
+# 批量页面的侧栏也含私人样本信息，因此整批截图仅本机保留
+/docs/review-evidence-2026-10-19/order-batch/*.png
+/docs/review-evidence-2026-10-19/order-batch/verification.json
+
+# 缓存和测试产物
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.eslintcache
+*.tsbuildinfo
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+
+# 日志和临时文件
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vs/
+.arts/
+.codeartsdoer/

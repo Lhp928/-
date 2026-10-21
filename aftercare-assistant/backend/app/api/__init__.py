@@ -1,0 +1,1 @@
+"""HTTP 接口层：参数解析、校验、调用 application、返回 DTO。"""

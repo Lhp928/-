@@ -1,0 +1,3670 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "售后有据 API",
+    "version": "1.0.0",
+    "description": "2026-10-11 待实现契约。中文说明 docs/api-contract-v1.md；后端 Python/FastAPI。P0先联调，P1/P2随后。当前前端仍是本地存储实现。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000/api/v1",
+      "description": "本地后端"
+    },
+    {
+      "url": "/api/v1",
+      "description": "同源部署"
+    }
+  ],
+  "tags": [
+    {
+      "name": "P0 物品"
+    },
+    {
+      "name": "P1 凭证与核对"
+    },
+    {
+      "name": "P2 导出"
+    },
+    {
+      "name": "本机设置"
+    }
+  ],
+  "security": [
+    {
+      "sessionCookie": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "健康检查（P0）",
+        "tags": [
+          "P0 物品"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthEnvelope"
+                },
+                "example": {
+                  "data": {
+                    "status": "ok",
+                    "database": "ok"
+                  },
+                  "requestId": "req_demo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/items": {
+      "get": {
+        "operationId": "listItems",
+        "summary": "读取全部物品（P0）",
+        "tags": [
+          "P0 物品"
+        ],
+        "description": "一期不分页、不接收搜索参数；每用户最多500件，不能截断。购买日期降序、null最后、同日createdAt升序再id升序。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemListEnvelope"
+                },
+                "example": {
+                  "data": {
+                    "items": [
+                      {
+                        "id": "item_demo",
+                        "name": "阅读台灯",
+                        "model": "",
+                        "category": "家居",
+                        "merchant": "",
+                        "priceInCents": 32900,
+                        "purchaseDate": "2026-10-01",
+                        "status": "pending",
+                        "source": "manual",
+                        "missing": "",
+                        "quote": "",
+                        "duration": "",
+                        "deadline": null,
+                        "icon": "package",
+                        "art": "generic",
+                        "files": [],
+                        "events": [],
+                        "revision": 1,
+                        "createdAt": "2026-10-11T10:00:00Z",
+                        "updatedAt": "2026-10-11T10:00:00Z"
+                      }
+                    ],
+                    "counts": {
+                      "all": 1,
+                      "pending": 1,
+                      "confirmed": 0
+                    }
+                  },
+                  "requestId": "req_demo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createItem",
+        "summary": "手动新建物品（P0）",
+        "tags": [
+          "P0 物品"
+        ],
+        "description": "仅 name 必填，拒绝只读/未知字段。默认 pending/manual/package/generic，files/events为空；不自动推算保修。",
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemEnvelope"
+                },
+                "example": {
+                  "data": {
+                    "id": "item_demo",
+                    "name": "阅读台灯",
+                    "model": "",
+                    "category": "家居",
+                    "merchant": "",
+                    "priceInCents": 32900,
+                    "purchaseDate": "2026-10-01",
+                    "status": "pending",
+                    "source": "manual",
+                    "missing": "",
+                    "quote": "",
+                    "duration": "",
+                    "deadline": null,
+                    "icon": "package",
+                    "art": "generic",
+                    "files": [],
+                    "events": [],
+                    "revision": 1,
+                    "createdAt": "2026-10-11T10:00:00Z",
+                    "updatedAt": "2026-10-11T10:00:00Z"
+                  },
+                  "requestId": "req_demo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "相关物品已删除，旧幂等请求不能重放（RESOURCE_REMOVED）；不返回已删除档案，也不重新创建物品。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateItemRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/{itemId}": {
+      "get": {
+        "operationId": "getItem",
+        "summary": "物品详情（P0）",
+        "tags": [
+          "P0 物品"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemEnvelope"
+                },
+                "example": {
+                  "data": {
+                    "id": "item_demo",
+                    "name": "阅读台灯",
+                    "model": "",
+                    "category": "家居",
+                    "merchant": "",
+                    "priceInCents": 32900,
+                    "purchaseDate": "2026-10-01",
+                    "status": "pending",
+                    "source": "manual",
+                    "missing": "",
+                    "quote": "",
+                    "duration": "",
+                    "deadline": null,
+                    "icon": "package",
+                    "art": "generic",
+                    "files": [],
+                    "events": [],
+                    "revision": 1,
+                    "createdAt": "2026-10-11T10:00:00Z",
+                    "updatedAt": "2026-10-11T10:00:00Z"
+                  },
+                  "requestId": "req_demo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchItem",
+        "summary": "修改基础字段（P0）",
+        "tags": [
+          "P0 物品"
+        ],
+        "description": "expectedRevision事务比较；有变化才revision+1/status=pending并记录修改事件，无变化保持不变。不隐式核对。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchItemRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteItem",
+        "summary": "删除物品及其关联资料",
+        "tags": [
+          "P0 物品"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteItemRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "所选物品及其凭证、时间线、提取任务、导出任务和 ZIP 已删除；其他物品保持不变。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteItemEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "相关物品已删除，旧幂等请求不能重放（RESOURCE_REMOVED）；不返回已删除档案，也不重新创建物品。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/{itemId}/files": {
+      "post": {
+        "operationId": "uploadEvidence",
+        "summary": "上传单张凭证（P1）",
+        "tags": [
+          "P1 凭证与核对"
+        ],
+        "description": "JPEG/PNG/WebP单文件<=10MiB；成功返回file和完整item，revision+1、status=pending；失败不产生部分记录。",
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "相关物品已删除，旧幂等请求不能重放（RESOURCE_REMOVED）；不返回已删除档案，也不重新创建物品。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/{itemId}/files/{fileId}/content": {
+      "get": {
+        "operationId": "getEvidenceContent",
+        "summary": "读取凭证原文件（P1）",
+        "tags": [
+          "P1 凭证与核对"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "原始图片，默认inline，download=true则attachment；须校验物品和文件归属。",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "private, no-store"
+                  ]
+                }
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "nosniff"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          },
+          {
+            "$ref": "#/components/parameters/FileId"
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ]
+      }
+    },
+    "/items/{itemId}/extractions": {
+      "post": {
+        "operationId": "createExtraction",
+        "summary": "创建 AI 提取任务（P1）",
+        "tags": [
+          "P1 凭证与核对"
+        ],
+        "description": "只保存候选，不改Item。仅一项活动任务；固定文件和revision快照。服务未配置返回503。",
+        "responses": {
+          "202": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "相关物品已删除，旧幂等请求不能重放（RESOURCE_REMOVED）；不返回已删除档案，也不重新创建物品。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExtractionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/extractions/{jobId}": {
+      "get": {
+        "operationId": "getExtraction",
+        "summary": "查询 AI 提取任务（P1）",
+        "tags": [
+          "P1 凭证与核对"
+        ],
+        "description": "queued/processing/succeeded/failed；仅成功含result，字段候选必须关联原文。客户端轮询2秒，离页/终态停止。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/JobId"
+          }
+        ]
+      }
+    },
+    "/items/{itemId}/confirm": {
+      "post": {
+        "operationId": "confirmItem",
+        "summary": "用户确认字段（P1）",
+        "tags": [
+          "P1 凭证与核对"
+        ],
+        "description": "事务校验revision、任务归属/状态/版本和采用值；成功status=confirmed、revision+1并记录用户核对事件。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "相关物品已删除，旧幂等请求不能重放（RESOURCE_REMOVED）；不返回已删除档案，也不重新创建物品。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/{itemId}/exports": {
+      "post": {
+        "operationId": "createExport",
+        "summary": "创建 ZIP 导出任务（P2）",
+        "tags": [
+          "P2 导出"
+        ],
+        "description": "冻结指定revision档案/事件/文件。仅ZIP，至多一个活动任务；无凭证时报告明确注明。",
+        "responses": {
+          "202": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "相关物品已删除，旧幂等请求不能重放（RESOURCE_REMOVED）；不返回已删除档案，也不重新创建物品。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/exports/{jobId}": {
+      "get": {
+        "operationId": "getExport",
+        "summary": "查询导出任务（P2）",
+        "tags": [
+          "P2 导出"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/JobId"
+          }
+        ]
+      }
+    },
+    "/exports/{jobId}/content": {
+      "get": {
+        "operationId": "downloadExport",
+        "summary": "下载证据 ZIP（P2）",
+        "tags": [
+          "P2 导出"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "冻结快照的report.html、manifest.json、原始图片；产物就绪后24小时过期。",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "private, no-store"
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/JobId"
+          }
+        ]
+      }
+    },
+    "/settings/ocr-key": {
+      "get": {
+        "operationId": "getOcrKeyStatus",
+        "summary": "读取本机 OCR 密钥配置状态",
+        "tags": [
+          "本机设置"
+        ],
+        "description": "仅loopback客户端、loopback Host和固定dev用户模式可用。PUT/DELETE必须携带可信Origin；生产签名模式不开放本机实例密钥管理。所有响应Cache-Control: no-store。",
+        "responses": {
+          "200": {
+            "description": "仅返回密钥是否已配置，绝不返回密钥或尾号。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OcrKeyStatusEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "setOcrKey",
+        "summary": "保存或替换本机 OCR 密钥",
+        "tags": [
+          "本机设置"
+        ],
+        "description": "仅loopback客户端、loopback Host和固定dev用户模式可用。PUT/DELETE必须携带可信Origin；生产签名模式不开放本机实例密钥管理。所有响应Cache-Control: no-store。",
+        "responses": {
+          "200": {
+            "description": "仅返回密钥是否已配置，绝不返回密钥或尾号。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OcrKeyStatusEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OcrKeyRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteOcrKey",
+        "summary": "删除本机 OCR 密钥",
+        "tags": [
+          "本机设置"
+        ],
+        "description": "仅loopback客户端、loopback Host和固定dev用户模式可用。PUT/DELETE必须携带可信Origin；生产签名模式不开放本机实例密钥管理。所有响应Cache-Control: no-store。",
+        "responses": {
+          "200": {
+            "description": "仅返回密钥是否已配置，绝不返回密钥或尾号。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OcrKeyStatusEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/{itemId}/files/{fileId}": {
+      "delete": {
+        "operationId": "deleteEvidence",
+        "summary": "删除所选凭证",
+        "tags": [
+          "P1 凭证与核对"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ItemId"
+          },
+          {
+            "$ref": "#/components/parameters/FileId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteEvidenceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Only the selected evidence is deleted; confirmed item fields and other evidence are preserved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteEvidenceEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "重试等待秒数",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "按 HTTP 状态返回统一错误结构，详见中文文档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "相关物品已删除，旧幂等请求不能重放（RESOURCE_REMOVED）；不返回已删除档案，也不重新创建物品。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "fieldErrors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "fieldErrors",
+          "details"
+        ]
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/Error"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "error",
+          "requestId"
+        ],
+        "example": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "请修正表单错误",
+            "fieldErrors": {
+              "purchaseDate": "购买日期不能是未来日期"
+            },
+            "details": {}
+          },
+          "requestId": "req_demo"
+        }
+      },
+      "JobError": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "nullable": true
+      },
+      "Counts": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "all": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pending": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "confirmed": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "all",
+          "pending",
+          "confirmed"
+        ]
+      },
+      "EvidenceFile": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "receipt",
+              "warranty",
+              "chat",
+              "screenshot"
+            ]
+          },
+          "mimeType": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ]
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10485760
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "mimeType",
+          "sizeBytes",
+          "sha256",
+          "uploadedAt"
+        ]
+      },
+      "TimelineEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "title",
+          "note"
+        ]
+      },
+      "Item": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "trim 后非空；长度按 UTF-16 code unit，服务端自定义校验。"
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 60,
+            "default": ""
+          },
+          "category": {
+            "type": "string",
+            "description": "手动物品使用预设分类；显式导入的旧合成样本可用层级分类。"
+          },
+          "merchant": {
+            "type": "string",
+            "maxLength": 60,
+            "default": ""
+          },
+          "priceInCents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99999999,
+            "nullable": true,
+            "description": "人民币整数分；null=未知，0合法；拒绝布尔值/字符串/小数。",
+            "default": null
+          },
+          "purchaseDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "nullable": true,
+            "default": null,
+            "description": "实际有效日期，不得晚于 Asia/Shanghai 今天。"
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 500,
+            "default": ""
+          },
+          "duration": {
+            "type": "string",
+            "maxLength": 120,
+            "default": ""
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "nullable": true,
+            "description": "凭证明确写出的或用户明确确认的截止日期；不自动按保修时长推算。"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "confirmed"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "sample",
+              "manual"
+            ]
+          },
+          "missing": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "headphones",
+              "coffee",
+              "lamp-desk",
+              "keyboard",
+              "package"
+            ]
+          },
+          "art": {
+            "type": "string",
+            "enum": [
+              "headphones",
+              "coffee",
+              "lamp",
+              "keyboard",
+              "generic"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceFile"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineEvent"
+            }
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "name",
+          "model",
+          "category",
+          "merchant",
+          "priceInCents",
+          "purchaseDate",
+          "quote",
+          "duration",
+          "deadline",
+          "id",
+          "status",
+          "source",
+          "missing",
+          "icon",
+          "art",
+          "files",
+          "events",
+          "revision",
+          "createdAt",
+          "updatedAt"
+        ],
+        "example": {
+          "id": "item_demo",
+          "name": "阅读台灯",
+          "model": "",
+          "category": "家居",
+          "merchant": "",
+          "priceInCents": 32900,
+          "purchaseDate": "2026-10-01",
+          "status": "pending",
+          "source": "manual",
+          "missing": "",
+          "quote": "",
+          "duration": "",
+          "deadline": null,
+          "icon": "package",
+          "art": "generic",
+          "files": [],
+          "events": [],
+          "revision": 1,
+          "createdAt": "2026-10-11T10:00:00Z",
+          "updatedAt": "2026-10-11T10:00:00Z"
+        }
+      },
+      "CreateItemRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "trim 后非空；长度按 UTF-16 code unit，服务端自定义校验。"
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 60,
+            "default": ""
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "未分类",
+              "数码",
+              "家电",
+              "家居",
+              "其他"
+            ],
+            "default": "未分类"
+          },
+          "merchant": {
+            "type": "string",
+            "maxLength": 60,
+            "default": ""
+          },
+          "priceInCents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99999999,
+            "nullable": true,
+            "description": "人民币整数分；null=未知，0合法；拒绝布尔值/字符串/小数。",
+            "default": null
+          },
+          "purchaseDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "nullable": true,
+            "default": null,
+            "description": "实际有效日期，不得晚于 Asia/Shanghai 今天。"
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 500,
+            "default": ""
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "example": {
+          "name": "阅读台灯",
+          "model": "",
+          "category": "家居",
+          "merchant": "",
+          "priceInCents": 32900,
+          "purchaseDate": "2026-10-01",
+          "quote": ""
+        }
+      },
+      "PatchItemRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "changes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "description": "trim 后非空；长度按 UTF-16 code unit，服务端自定义校验。"
+              },
+              "model": {
+                "type": "string",
+                "maxLength": 60,
+                "default": ""
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "未分类",
+                  "数码",
+                  "家电",
+                  "家居",
+                  "其他"
+                ],
+                "default": "未分类"
+              },
+              "merchant": {
+                "type": "string",
+                "maxLength": 60,
+                "default": ""
+              },
+              "priceInCents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99999999,
+                "nullable": true,
+                "description": "人民币整数分；null=未知，0合法；拒绝布尔值/字符串/小数。",
+                "default": null
+              },
+              "purchaseDate": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "nullable": true,
+                "default": null,
+                "description": "实际有效日期，不得晚于 Asia/Shanghai 今天。"
+              },
+              "quote": {
+                "type": "string",
+                "maxLength": 500,
+                "default": ""
+              }
+            },
+            "required": [],
+            "minProperties": 1,
+            "description": "仅提交变化字段；缺省不改；model/merchant/quote 用空串清空，金额/日期用 null。"
+          }
+        },
+        "required": [
+          "expectedRevision",
+          "changes"
+        ],
+        "example": {
+          "expectedRevision": 1,
+          "changes": {
+            "merchant": "木白家居",
+            "priceInCents": null
+          }
+        }
+      },
+      "ExtractionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fileIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "expectedRevision",
+          "fileIds"
+        ],
+        "example": {
+          "expectedRevision": 2,
+          "fileIds": [
+            "file_demo"
+          ]
+        }
+      },
+      "EvidenceReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "对应图片提取的原文，不是模型解释。"
+          }
+        },
+        "required": [
+          "fileId",
+          "quote"
+        ]
+      },
+      "ExtractionResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60,
+                    "description": "trim 后非空；长度按 UTF-16 code unit，服务端自定义校验。",
+                    "nullable": true
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EvidenceReference"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "evidence"
+                ],
+                "description": "value 为 null 时 evidence=[]；value 非 null 时至少一条原文依据，服务端执行跨字段校验。"
+              },
+              "model": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "nullable": true
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EvidenceReference"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "evidence"
+                ],
+                "description": "value 为 null 时 evidence=[]；value 非 null 时至少一条原文依据，服务端执行跨字段校验。"
+              },
+              "category": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "未分类",
+                      "数码",
+                      "家电",
+                      "家居",
+                      "其他",
+                      null
+                    ],
+                    "nullable": true
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EvidenceReference"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "evidence"
+                ],
+                "description": "value 为 null 时 evidence=[]；value 非 null 时至少一条原文依据，服务端执行跨字段校验。"
+              },
+              "merchant": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "nullable": true
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EvidenceReference"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "evidence"
+                ],
+                "description": "value 为 null 时 evidence=[]；value 非 null 时至少一条原文依据，服务端执行跨字段校验。"
+              },
+              "priceInCents": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99999999,
+                    "nullable": true,
+                    "description": "人民币整数分；null=未知，0合法；拒绝布尔值/字符串/小数。"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EvidenceReference"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "evidence"
+                ],
+                "description": "value 为 null 时 evidence=[]；value 非 null 时至少一条原文依据，服务端执行跨字段校验。"
+              },
+              "purchaseDate": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "nullable": true,
+                    "description": "实际有效日期，不得晚于 Asia/Shanghai 今天。"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EvidenceReference"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "evidence"
+                ],
+                "description": "value 为 null 时 evidence=[]；value 非 null 时至少一条原文依据，服务端执行跨字段校验。"
+              },
+              "quote": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "nullable": true
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EvidenceReference"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "evidence"
+                ],
+                "description": "value 为 null 时 evidence=[]；value 非 null 时至少一条原文依据，服务端执行跨字段校验。"
+              },
+              "duration": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "nullable": true
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EvidenceReference"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "evidence"
+                ],
+                "description": "value 为 null 时 evidence=[]；value 非 null 时至少一条原文依据，服务端执行跨字段校验。"
+              },
+              "deadline": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "nullable": true,
+                    "description": "凭证明确写出的或用户明确确认的截止日期；不自动按保修时长推算。"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/EvidenceReference"
+                    }
+                  }
+                },
+                "required": [
+                  "value",
+                  "evidence"
+                ],
+                "description": "value 为 null 时 evidence=[]；value 非 null 时至少一条原文依据，服务端执行跨字段校验。"
+              }
+            },
+            "required": [
+              "name",
+              "model",
+              "category",
+              "merchant",
+              "priceInCents",
+              "purchaseDate",
+              "quote",
+              "duration",
+              "deadline"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "fields",
+          "warnings"
+        ],
+        "nullable": true
+      },
+      "ExtractionJob": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "itemId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "itemRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "processing",
+              "succeeded",
+              "failed"
+            ]
+          },
+          "result": {
+            "$ref": "#/components/schemas/ExtractionResult"
+          },
+          "error": {
+            "$ref": "#/components/schemas/JobError"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "itemId",
+          "itemRevision",
+          "status",
+          "result",
+          "error",
+          "createdAt",
+          "updatedAt"
+        ],
+        "description": "succeeded 时 result 非 null 且 error=null；failed 时 error 非 null 且 result=null；其他两者为 null。"
+      },
+      "ConfirmRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "description": "trim 后非空；长度按 UTF-16 code unit，服务端自定义校验。"
+              },
+              "model": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "未分类",
+                  "数码",
+                  "家电",
+                  "家居",
+                  "其他"
+                ]
+              },
+              "merchant": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "priceInCents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99999999,
+                "nullable": true,
+                "description": "人民币整数分；null=未知，0合法；拒绝布尔值/字符串/小数。"
+              },
+              "purchaseDate": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "nullable": true,
+                "description": "实际有效日期，不得晚于 Asia/Shanghai 今天。"
+              },
+              "quote": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "duration": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "deadline": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "nullable": true,
+                "description": "凭证明确写出的或用户明确确认的截止日期；不自动按保修时长推算。"
+              }
+            },
+            "required": [
+              "name",
+              "model",
+              "category",
+              "merchant",
+              "priceInCents",
+              "purchaseDate",
+              "quote",
+              "duration",
+              "deadline"
+            ]
+          },
+          "extractionJobId": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "usedSuggestionFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "name",
+                "model",
+                "category",
+                "merchant",
+                "priceInCents",
+                "purchaseDate",
+                "quote",
+                "duration",
+                "deadline"
+              ]
+            },
+            "uniqueItems": true,
+            "default": []
+          }
+        },
+        "required": [
+          "expectedRevision",
+          "fields"
+        ],
+        "description": "采用 AI 字段必须提供同物品、同 revision 成功任务 ID；采用值须与候选相同。",
+        "example": {
+          "expectedRevision": 2,
+          "fields": {
+            "name": "阅读台灯",
+            "model": "",
+            "category": "家居",
+            "merchant": "",
+            "priceInCents": 32900,
+            "purchaseDate": "2026-10-01",
+            "quote": "",
+            "duration": "",
+            "deadline": null
+          },
+          "extractionJobId": null,
+          "usedSuggestionFields": []
+        }
+      },
+      "ExportRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "zip"
+            ]
+          }
+        },
+        "required": [
+          "expectedRevision",
+          "format"
+        ],
+        "example": {
+          "expectedRevision": 3,
+          "format": "zip"
+        }
+      },
+      "ExportJob": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "itemId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "itemRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "processing",
+              "succeeded",
+              "failed"
+            ]
+          },
+          "error": {
+            "$ref": "#/components/schemas/JobError"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "itemId",
+          "itemRevision",
+          "status",
+          "error",
+          "createdAt",
+          "updatedAt",
+          "expiresAt"
+        ],
+        "description": "成功后 expiresAt 非 null（产物可下载24小时），否则 null；仅 failed 时 error 非 null。"
+      },
+      "UploadRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "description": "单张 JPEG/PNG/WebP，最多10485760字节；服务端校验实际内容。"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "receipt",
+              "warranty",
+              "chat",
+              "screenshot"
+            ]
+          },
+          "expectedRevision": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$",
+            "description": "multipart 字段为十进制正整数字符串。"
+          }
+        },
+        "required": [
+          "file",
+          "kind",
+          "expectedRevision"
+        ]
+      },
+      "ItemEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Item"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "data",
+          "requestId"
+        ]
+      },
+      "ItemListEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Item"
+                },
+                "maxItems": 500
+              },
+              "counts": {
+                "$ref": "#/components/schemas/Counts"
+              }
+            },
+            "required": [
+              "items",
+              "counts"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "data",
+          "requestId"
+        ]
+      },
+      "UploadEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "file": {
+                "$ref": "#/components/schemas/EvidenceFile"
+              },
+              "item": {
+                "$ref": "#/components/schemas/Item"
+              }
+            },
+            "required": [
+              "file",
+              "item"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "data",
+          "requestId"
+        ]
+      },
+      "ExtractionEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ExtractionJob"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "data",
+          "requestId"
+        ]
+      },
+      "ExportEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ExportJob"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "data",
+          "requestId"
+        ]
+      },
+      "HealthEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "ok"
+                ]
+              },
+              "database": {
+                "type": "string",
+                "enum": [
+                  "ok"
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "database"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "data",
+          "requestId"
+        ]
+      },
+      "OcrKeyRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiKey"
+        ],
+        "properties": {
+          "apiKey": {
+            "type": "string",
+            "format": "password",
+            "writeOnly": true,
+            "minLength": 8,
+            "maxLength": 512,
+            "description": "先去除首尾空白，再校验8–512位可见ASCII字符。仅写入后端私有.env，不回显。"
+          }
+        }
+      },
+      "OcrKeyStatus": {
+        "type": "object",
+        "required": [
+          "configured"
+        ],
+        "properties": {
+          "configured": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OcrKeyStatusEnvelope": {
+        "type": "object",
+        "required": [
+          "data",
+          "requestId"
+        ],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/OcrKeyStatus"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "DeleteEvidenceRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ]
+      },
+      "DeleteEvidenceData": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "deletedFileId": {
+            "type": "string"
+          },
+          "item": {
+            "$ref": "#/components/schemas/Item"
+          }
+        },
+        "required": [
+          "deletedFileId",
+          "item"
+        ]
+      },
+      "DeleteEvidenceEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DeleteEvidenceData"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "data",
+          "requestId"
+        ]
+      },
+      "DeleteItemRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ]
+      },
+      "DeleteItemData": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "deletedItemId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deletedItemId"
+        ]
+      },
+      "DeleteItemEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DeleteItemData"
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "data",
+          "requestId"
+        ]
+      }
+    },
+    "parameters": {
+      "ItemId": {
+        "name": "itemId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "FileId": {
+        "name": "fileId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "JobId": {
+        "name": "jobId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "description": "UUID；相同成功请求24小时内重放原响应；不同请求同key返回409。",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "aftercare_session",
+        "description": "HttpOnly会话，签发入口另行提供；仅loopback隔离合成数据的开发模式可注入固定用户。"
+      }
+    }
+  }
+}
